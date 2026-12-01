@@ -1,7 +1,8 @@
 import { defineConfig } from "astro/config";
 
 export default defineConfig({
-  site: "https://sarthi.technology",
+  site: "https://apache2op.github.io",
+  base: "/sarthi-technology",
   output: "static",
   build: {
     inlineStylesheets: "auto",

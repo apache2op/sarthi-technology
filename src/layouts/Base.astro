@@ -7,6 +7,7 @@ import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import ScrollRail from "../components/ScrollRail.astro";
 import { site } from "../data/site";
+import { basePath, withBase } from "../lib/urls";
 
 type Props = {
   title: string;
@@ -28,8 +29,13 @@ const {
   bodyClass = "",
 } = Astro.props;
 
-const canonical = new URL(Astro.url.pathname, site.url).href;
-const ogImage = new URL("/og.png", site.url).href;
+const siteOrigin = Astro.site?.origin ?? "https://apache2op.github.io";
+const basePrefix = basePath.endsWith("/") ? basePath.slice(0, -1) : basePath;
+const canonicalPath = Astro.url.pathname.startsWith(basePrefix)
+  ? Astro.url.pathname
+  : `${basePrefix}${Astro.url.pathname}`;
+const canonical = new URL(canonicalPath, siteOrigin).href;
+const ogImage = new URL(withBase("/og.png"), siteOrigin).href;
 
 const schema = {
   "@context": "https://schema.org",
@@ -67,12 +73,12 @@ const schema = {
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
 
-    <link rel="icon" href="/brand/favicon-192.png" type="image/png" />
-    <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
+    <link rel="icon" href={withBase("/brand/favicon-192.png")} type="image/png" />
+    <link rel="apple-touch-icon" href={withBase("/brand/apple-touch-icon.png")} />
 
     <link
       rel="preload"
-      href="/fonts/cormorant-garamond-400-normal-latin.woff2"
+      href={withBase("/fonts/cormorant-garamond-400-normal-latin.woff2")}
       as="font"
       type="font/woff2"
       fetchpriority="high"
@@ -80,7 +86,7 @@ const schema = {
     />
     <link
       rel="preload"
-      href="/fonts/cormorant-garamond-400-italic-latin.woff2"
+      href={withBase("/fonts/cormorant-garamond-400-italic-latin.woff2")}
       as="font"
       type="font/woff2"
       fetchpriority="high"
@@ -88,7 +94,7 @@ const schema = {
     />
     <link
       rel="preload"
-      href="/fonts/barlow-400-normal-latin.woff2"
+      href={withBase("/fonts/barlow-400-normal-latin.woff2")}
       as="font"
       type="font/woff2"
       crossorigin
@@ -97,7 +103,7 @@ const schema = {
     {preloadDevanagari && (
       <link
         rel="preload"
-        href="/fonts/noto-serif-devanagari-subset.woff2"
+        href={withBase("/fonts/noto-serif-devanagari-subset.woff2")}
         as="font"
         type="font/woff2"
         crossorigin

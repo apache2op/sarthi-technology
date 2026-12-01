@@ -216,7 +216,7 @@ export function initBrief() {
       `Stage: ${stage}`,
       timeline ? `Timeline: ${timeline}` : null,
       "",
-      "Sent from https://sarthi.technology/contact",
+      `Sent from ${window.location.origin}${import.meta.env.BASE_URL}contact`,
       "Nothing is sent automatically. This sankalp is sent by you.",
     ].filter((line): line is string => line !== null);
 

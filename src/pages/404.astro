@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import StageIcon from "../components/StageIcon.astro";
+import { withBase } from "../lib/urls";
 ---
 
 <Base
@@ -17,15 +18,15 @@ import StageIcon from "../components/StageIcon.astro";
           The page you were looking for is not here. The path still goes home.
         </p>
         <div class="not-found__actions">
-          <a class="btn btn--solid" href="/">Back to the start <span class="arrow" aria-hidden="true">→</span></a>
-          <a class="btn btn--ghost" href="/services">Read the path</a>
+          <a class="btn btn--solid" href={withBase("/")}>Back to the start <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost" href={withBase("/services")}>Read the path</a>
         </div>
       </div>
       <aside class="not-found__aside">
         <StageIcon name="conch" size={42} />
         <p class="mono mt-2">Sarthi Technology / The guide for the digital road</p>
         <p class="mt-2">
-          Try the <a href="/services">path</a>, the <a href="/studio">studio</a>, or <a href="/contact">set a sankalp</a>.
+          Try the <a href={withBase("/services")}>path</a>, the <a href={withBase("/studio")}>studio</a>, or <a href={withBase("/contact")}>set a sankalp</a>.
         </p>
       </aside>
     </div>

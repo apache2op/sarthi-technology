@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://sarthi.technology/sitemap.xml
+Sitemap: https://apache2op.github.io/sarthi-technology/sitemap.xml

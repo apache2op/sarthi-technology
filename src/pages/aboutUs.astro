@@ -1,5 +1,10 @@
 ---
 import "../styles/global.css";
+import { site } from "../data/site";
+import { withBase } from "../lib/urls";
+
+const target = withBase("/studio");
+const canonical = new URL(target, site.url).href;
 ---
 
 <!doctype html>
@@ -7,14 +12,14 @@ import "../styles/global.css";
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta http-equiv="refresh" content="0;url=/studio" />
+    <meta http-equiv="refresh" content={`0;url=${target}`} />
     <meta name="robots" content="noindex" />
-    <link rel="canonical" href="https://sarthi.technology/studio" />
+    <link rel="canonical" href={canonical} />
     <title>Redirecting to Studio — Sarthi Technology</title>
   </head>
   <body>
     <main class="redirect">
-      <p class="mono">The About page is now the Studio. <a href="/studio">Continue to Studio →</a></p>
+      <p class="mono">The About page is now the Studio. <a href={target}>Continue to Studio →</a></p>
     </main>
   </body>
 </html>

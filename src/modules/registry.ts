@@ -15,9 +15,11 @@ export type ModuleManifest = {
  * module folders) when a new domain module is introduced. Pages never import
  * a module's infrastructure directly.
  */
+export type RegisteredModule = ModuleManifest & { path: string };
+
 const manifests: ModuleManifest[] = [contentManifest as ModuleManifest];
 
-export const moduleRegistry = manifests
+export const moduleRegistry: RegisteredModule[] = manifests
   .filter((manifest) => manifest.enabled)
   .map((manifest) => ({
     ...manifest,
@@ -25,6 +27,6 @@ export const moduleRegistry = manifests
   }))
   .sort((a, b) => a.name.localeCompare(b.name));
 
-export function getEnabledModules(): ModuleManifest[] {
+export function getEnabledModules(): RegisteredModule[] {
   return moduleRegistry;
 }

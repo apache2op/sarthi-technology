@@ -1,8 +1,12 @@
 ---
 import { site } from "../data/site";
+import { withBase } from "../lib/urls";
 
 const path = Astro.url.pathname.replace(/\/+$/, "") || "/";
-const isActive = (href: string) => href === path || (href !== "/" && path.startsWith(href));
+const isActive = (href: string) => {
+  const target = withBase(href).replace(/\/+$/, "") || "/";
+  return target === path || (target !== withBase("/").replace(/\/+$/, "") && path.startsWith(target));
+};
 
 const nav = [
   { href: "/services", label: "Services" },
@@ -20,10 +24,10 @@ const menuItems = [
 
 <header class="site-header" data-header>
   <div class="wrap header-inner">
-    <a class="brand" href="/">
+    <a class="brand" href={withBase("/")}>
       <img
         class="brand__mark"
-        src="/brand/sarthi-symbol-wide-bronze-144.webp"
+        src={withBase("/brand/sarthi-symbol-wide-bronze-144.webp")}
         alt=""
         width="62"
         height="40"
@@ -37,7 +41,7 @@ const menuItems = [
       {nav.map((item) => (
         <a
           class="site-nav__link"
-          href={item.href}
+          href={withBase(item.href)}
           aria-current={isActive(item.href) ? "page" : undefined}
         >
           {item.label}
@@ -45,7 +49,7 @@ const menuItems = [
       ))}
     </nav>
 
-    <a class="btn btn--small header-cta" href="/contact#brief">
+    <a class="btn btn--small header-cta" href={withBase("/contact#brief")}>
       Set a sankalp <span class="arrow" aria-hidden="true">→</span>
     </a>
 
@@ -61,7 +65,7 @@ const menuItems = [
           {menuItems.map((item) => (
             <a
               class="menu__link"
-              href={item.href}
+              href={withBase(item.href)}
               aria-current={isActive(item.href) ? "page" : undefined}
             >
               <span class="mono">{item.number}</span>

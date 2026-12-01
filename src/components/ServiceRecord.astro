@@ -1,5 +1,6 @@
 ---
 import { serviceRecord } from "../data/site";
+import { withBase } from "../lib/urls";
 import { plateMobileLayers, renderPlate } from "../lib/plate";
 
 const plate = renderPlate();
@@ -69,7 +70,7 @@ const plate = renderPlate();
             <span><i></i> Not yet</span>
             <span><i class="is-new"></i> Changed this stage</span>
           </div>
-          <a class="text-link" href="/services">Walk the path <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="text-link" href={withBase("/services")}>Walk the path <span class="arrow" aria-hidden="true">→</span></a>
         </div>
       </div>
 

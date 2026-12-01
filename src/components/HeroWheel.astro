@@ -1,5 +1,6 @@
 ---
 import { stages } from "../data/site";
+import { withBase } from "../lib/urls";
 import Mandala from "./Mandala.astro";
 
 const C = 320;
@@ -147,7 +148,7 @@ const stageLinks = [
     <div class="wheel__hub wheel__hub--medallion">
       <span class="wheel__medallion" aria-hidden="true">
         <img
-          src="/brand/sarthi-symbol-wide-gold-240.webp"
+          src={withBase("/brand/sarthi-symbol-wide-gold-240.webp")}
           alt=""
           width="240"
           height="156"
@@ -164,7 +165,7 @@ const stageLinks = [
     {stageLinks.map((stage) => (
       <a
         class={`wheel__stage wheel__stage--${stage.position}`}
-        href={`/services#${stage.id}`}
+        href={withBase(`/services#${stage.id}`)}
         data-wheel-stage={stage.id}
         data-name={stage.name}
         data-desc={stage.tagline}

@@ -3,6 +3,7 @@ import Base from "../layouts/Base.astro";
 import { getEnabledModules } from "../modules/registry";
 import StageIcon from "../components/StageIcon.astro";
 import WaveDivider from "../components/WaveDivider.astro";
+import { withBase } from "../lib/urls";
 
 const modules = getEnabledModules();
 ---
@@ -44,22 +45,22 @@ const modules = getEnabledModules();
 
       <div class="ds-marks">
         <figure class="ds-mark ds-mark--dark">
-          <img src="/brand/sarthi-logo-gold-320.webp" alt="Sarthi full gold logo" width="300" height="300" />
+          <img src={withBase("/brand/sarthi-logo-gold-320.webp")} alt="Sarthi full gold logo" width="300" height="300" />
           <figcaption class="mono">Full mark / on night</figcaption>
         </figure>
         <figure class="ds-mark ds-mark--cream">
-          <img src="/brand/sarthi-symbol-wide-bronze-144.webp" alt="Sarthi chariot symbol in bronze" width="360" height="234" />
+          <img src={withBase("/brand/sarthi-symbol-wide-bronze-144.webp")} alt="Sarthi chariot symbol in bronze" width="360" height="234" />
           <figcaption class="mono">Header lockup / bronze on cream</figcaption>
         </figure>
         <figure class="ds-mark ds-mark--cream">
-          <img src="/brand/favicon-192.png" alt="Sarthi medallion favicon" width="180" height="180" />
+          <img src={withBase("/brand/favicon-192.png")} alt="Sarthi medallion favicon" width="180" height="180" />
           <figcaption class="mono">Medallion / favicon and social</figcaption>
         </figure>
       </div>
 
       <p class="ds-chakra-note">
         <span class="mono">Hero line art</span>
-        <a href="/brand/ratha-chakra.svg">Ratha Chakra SVG</a>
+        <a href={withBase("/brand/ratha-chakra.svg")}>Ratha Chakra SVG</a>
         <span>40s slow spin · scroll fade · reduced-motion static</span>
       </p>
 
@@ -121,11 +122,11 @@ const modules = getEnabledModules();
       <div class="ds-components">
         <div class="ds-component">
           <span class="mono">Primary</span>
-          <a class="btn btn--solid" href="/contact#brief">Set a sankalp <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn--solid" href={withBase("/contact#brief")}>Set a sankalp <span class="arrow" aria-hidden="true">→</span></a>
         </div>
         <div class="ds-component">
           <span class="mono">Secondary</span>
-          <a class="btn btn--ghost" href="/services">Read the path</a>
+          <a class="btn btn--ghost" href={withBase("/services")}>Read the path</a>
         </div>
         <div class="ds-component">
           <span class="mono">Seal</span>
@@ -191,10 +192,10 @@ const modules = getEnabledModules();
         <p class="mono">Figma handoff</p>
         <p>
           This page and the live site are the prototype. The design tokens are in
-          <a href="/design-tokens.json">/design-tokens.json</a>
-          and a Tokens Studio import is at <a href="/design-tokens.figma.json">/design-tokens.figma.json</a>;
-          the full mark is at <a href="/brand/sarthi-logo-gold.png">/brand/sarthi-logo-gold.png</a>,
-          and the hero wheel is at <a href="/brand/ratha-chakra.svg">/brand/ratha-chakra.svg</a>.
+          <a href={withBase("/design-tokens.json")}>/design-tokens.json</a>
+          and a Tokens Studio import is at <a href={withBase("/design-tokens.figma.json")}>/design-tokens.figma.json</a>;
+          the full mark is at <a href={withBase("/brand/sarthi-logo-gold.png")}>/brand/sarthi-logo-gold.png</a>,
+          and the hero wheel is at <a href={withBase("/brand/ratha-chakra.svg")}>/brand/ratha-chakra.svg</a>.
           A native .fig is not exported from this local environment.
         </p>
       </div>

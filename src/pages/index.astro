@@ -9,6 +9,7 @@ import SectionHead from "../components/SectionHead.astro";
 import WaveDivider from "../components/WaveDivider.astro";
 import { artifacts, principles, stages, site } from "../data/site";
 import { getHeroContent } from "../modules/content/application/get-hero";
+import { withBase } from "../lib/urls";
 import { readFileSync } from "node:fs";
 
 const hero = getHeroContent();
@@ -37,8 +38,8 @@ const motes = Array.from({ length: 14 }, (_, i) => ({
         </h1>
         <p class="hero__lede">{hero.lede}</p>
         <div class="hero__actions">
-          <a class="btn btn--solid" href={hero.primaryCta.href}>{hero.primaryCta.label} <span class="arrow" aria-hidden="true">→</span></a>
-          <a class="btn btn--ghost" href={hero.secondaryCta.href}>{hero.secondaryCta.label}</a>
+          <a class="btn btn--solid" href={withBase(hero.primaryCta.href)}>{hero.primaryCta.label} <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost" href={withBase(hero.secondaryCta.href)}>{hero.secondaryCta.label}</a>
         </div>
         <div class="hero__meta" aria-label="What we do">
           {hero.meta.map((item) => <span class="mono">{item}</span>)}
@@ -111,7 +112,7 @@ const motes = Array.from({ length: 14 }, (_, i) => ({
       />
       <div class="stage-table">
         {stages.map((stage) => (
-          <a class="stage-row" href={`/services#${stage.id}`}>
+          <a class="stage-row" href={withBase(`/services#${stage.id}`)}>
             <span class="stage-row__mark">
               <StageIcon name={stage.icon} size={28} />
               <span class="mono stage-row__number">{stage.number}</span>
@@ -146,7 +147,7 @@ const motes = Array.from({ length: 14 }, (_, i) => ({
             {artifacts.map((artifact) => (
               <a
                 class="artifact"
-                href={artifact.href}
+                href={withBase(artifact.href)}
                 target={artifact.external ? "_blank" : undefined}
                 rel={artifact.external ? "noopener noreferrer" : undefined}
               >
@@ -203,8 +204,8 @@ const motes = Array.from({ length: 14 }, (_, i) => ({
           A sankalp is an intention. Tell us what you're building and where you want to go. We'll reply by email.
         </p>
         <div class="cta-band__actions">
-          <a class="btn btn--solid" href="/contact#brief">Set a sankalp <span class="arrow" aria-hidden="true">→</span></a>
-          <a class="btn btn--ghost" href="/services">Read the path</a>
+          <a class="btn btn--solid" href={withBase("/contact#brief")}>Set a sankalp <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost" href={withBase("/services")}>Read the path</a>
         </div>
       </div>
       <div class="cta-band__contact">

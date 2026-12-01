@@ -4,6 +4,7 @@ import SectionHead from "../components/SectionHead.astro";
 import Mandala from "../components/Mandala.astro";
 import WaveDivider from "../components/WaveDivider.astro";
 import { principles, site } from "../data/site";
+import { withBase } from "../lib/urls";
 ---
 
 <Base
@@ -36,7 +37,7 @@ import { principles, site } from "../data/site";
       <div class="studio-name__visual">
         <img
           class="studio-name__logo"
-          src="/brand/sarthi-logo-gold-320.webp"
+          src={withBase("/brand/sarthi-logo-gold-320.webp")}
           alt="Sarthi — the charioteer"
           width="380"
           height="380"
@@ -182,7 +183,7 @@ import { principles, site } from "../data/site";
             </span>
             <span class="artifact__arrow" aria-hidden="true">↗</span>
           </a>
-          <a class="artifact" href="/#build-receipt">
+          <a class="artifact" href={withBase("/#build-receipt")}>
             <span class="mono artifact__number">03</span>
             <span>
               <span class="mono artifact__kicker">Live specimen</span>
@@ -218,8 +219,8 @@ import { principles, site } from "../data/site";
           A short intention is enough. We will read it and reply by email.
         </p>
         <div class="cta-band__actions">
-          <a class="btn btn--solid" href="/contact#brief">Set a sankalp <span class="arrow" aria-hidden="true">→</span></a>
-          <a class="btn btn--ghost" href="/services">Read the path</a>
+          <a class="btn btn--solid" href={withBase("/contact#brief")}>Set a sankalp <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost" href={withBase("/services")}>Read the path</a>
         </div>
       </div>
       <div class="cta-band__contact">

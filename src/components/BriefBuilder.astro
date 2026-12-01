@@ -1,5 +1,6 @@
 ---
 import { site } from "../data/site";
+import { withBase } from "../lib/urls";
 ---
 
 <div class="contact-layout">
@@ -133,7 +134,7 @@ import { site } from "../data/site";
           Prepare sankalp <span class="arrow" aria-hidden="true">→</span>
         </button>
         <p class="form-consent">
-          We use these details only to reply. No newsletter, no tracking. <a href="/privacy">Privacy</a>.
+          We use these details only to reply. No newsletter, no tracking. <a href={withBase("/privacy")}>Privacy</a>.
         </p>
       </div>
       <p class="form-status" data-brief-status aria-live="polite"></p>
@@ -149,7 +150,7 @@ import { site } from "../data/site";
   </form>
 
   <aside class="work-order" data-brief-workorder aria-labelledby="work-order-title">
-    <img class="work-order__watermark" src="/brand/sarthi-symbol-bronze-200.webp" alt="" width="260" height="260" loading="lazy" aria-hidden="true" />
+    <img class="work-order__watermark" src={withBase("/brand/sarthi-symbol-bronze-200.webp")} alt="" width="260" height="260" loading="lazy" aria-hidden="true" />
     <div class="work-order__head">
       <div>
         <p class="mono">Sankalp patra / Draft</p>

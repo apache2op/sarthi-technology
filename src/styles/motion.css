@@ -289,14 +289,14 @@ html:not(.js) .motion-toggle {
 @media (pointer: fine) and (prefers-reduced-motion: no-preference) {
   html.cursor-enabled,
   html.cursor-enabled body {
-    cursor: url("/cursor-gold.svg") 8 8, auto;
+    cursor: url("/sarthi-technology/cursor-gold.svg") 8 8, auto;
   }
 
   html.cursor-enabled a,
   html.cursor-enabled button,
   html.cursor-enabled summary,
   html.cursor-enabled [role="button"] {
-    cursor: url("/cursor-gold.svg") 8 8, pointer;
+    cursor: url("/sarthi-technology/cursor-gold.svg") 8 8, pointer;
   }
 
   html.cursor-enabled input,

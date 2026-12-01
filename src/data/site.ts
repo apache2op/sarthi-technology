@@ -1,7 +1,7 @@
 export const site = {
   name: "Sarthi Technology",
   shortName: "Sarthi",
-  url: "https://sarthi.technology",
+  url: "https://apache2op.github.io/sarthi-technology",
   email: "info@sarthi.technology",
   phoneDisplay: "+91 79859 84080",
   phoneHref: "tel:+917985984080",

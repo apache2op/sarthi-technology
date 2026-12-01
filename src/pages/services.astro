@@ -3,6 +3,7 @@ import Base from "../layouts/Base.astro";
 import StageIcon from "../components/StageIcon.astro";
 import WaveDivider from "../components/WaveDivider.astro";
 import { processSteps, questions, stages, site } from "../data/site";
+import { withBase } from "../lib/urls";
 ---
 
 <Base
@@ -140,8 +141,8 @@ import { processSteps, questions, stages, site } from "../data/site";
           Tell us what cannot fail, who uses it, and where the current system hurts. We will take it from there.
         </p>
         <div class="cta-band__actions">
-          <a class="btn btn--solid" href="/contact#brief">Set a sankalp <span class="arrow" aria-hidden="true">→</span></a>
-          <a class="btn btn--ghost" href="/studio">Meet the guide</a>
+          <a class="btn btn--solid" href={withBase("/contact#brief")}>Set a sankalp <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost" href={withBase("/studio")}>Meet the guide</a>
         </div>
       </div>
       <div class="cta-band__contact">

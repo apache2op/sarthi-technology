@@ -1,5 +1,10 @@
 ---
 import "../styles/global.css";
+import { site } from "../data/site";
+import { withBase } from "../lib/urls";
+
+const target = withBase("/contact");
+const canonical = new URL(target, site.url).href;
 ---
 
 <!doctype html>
@@ -7,14 +12,14 @@ import "../styles/global.css";
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta http-equiv="refresh" content="0;url=/contact" />
+    <meta http-equiv="refresh" content={`0;url=${target}`} />
     <meta name="robots" content="noindex" />
-    <link rel="canonical" href="https://sarthi.technology/contact" />
+    <link rel="canonical" href={canonical} />
     <title>Redirecting to Contact — Sarthi Technology</title>
   </head>
   <body>
     <main class="redirect">
-      <p class="mono">The contact page has moved. <a href="/contact">Continue to Contact →</a></p>
+      <p class="mono">The contact page has moved. <a href={target}>Continue to Contact →</a></p>
     </main>
   </body>
 </html>
