@@ -1,0 +1,155 @@
+---
+import Base from "../layouts/Base.astro";
+import StageIcon from "../components/StageIcon.astro";
+import WaveDivider from "../components/WaveDivider.astro";
+import { processSteps, questions, stages, site } from "../data/site";
+---
+
+<Base
+  title="The path — Build, harden, run, and care | Sarthi Technology"
+  description="The whole road: web and app development, performance and security, infrastructure, deployment, and maintenance."
+>
+  <section class="page-hero" data-scroll-label="The path">
+    <div class="wrap">
+      <div class="page-hero__meta">
+        <p class="mono eyebrow">The path / 01</p>
+        <span class="mono">Six services · Four stages · One guide</span>
+      </div>
+      <h1>One guide. <em>The whole road.</em></h1>
+      <div class="page-hero__bottom">
+        <p class="lede">
+          From the first commit to the thousandth day. Sarthi covers the distance between an idea and a product that keeps working — and stays for the part after the launch.
+        </p>
+        <p class="page-hero__aside">
+          Build / Harden / Run / Care<br />
+          <span>One accountable studio</span><br />
+          One guide for the whole road
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" data-scroll-label="The stages">
+    <div class="wrap services-layout">
+      <aside class="side-index" aria-label="Services contents">
+        <p class="mono side-index__label">Contents</p>
+        <ul>
+          <li><a href="#overview"><span>00</span> Overview</a></li>
+          {stages.map((stage) => (
+            <li><a href={`#${stage.id}`}><span>{stage.number}</span> {stage.name}</a></li>
+          ))}
+          <li><a href="#how"><span>05</span> How it runs</a></li>
+          <li><a href="#questions"><span>06</span> Questions</a></li>
+        </ul>
+      </aside>
+
+      <div class="services-content">
+        <div class="services-intro" id="overview">
+          <p class="lede">
+            Most projects do not fail because the code is bad. They fail because nobody owns the whole road: the build, the hardening, the release, the maintenance, and the decisions in between.
+          </p>
+          <p>
+            Sarthi is a small software studio built around that road. We can start with a new product, a rebuild, or a system that needs a second pair of hands. We can also stay after the first release, when the real product begins.
+          </p>
+          <p>
+            Every engagement is scoped in plain language. Every stage leaves something behind: working software, a runbook, a dashboard, a decision written down. The goal is a product you can operate without us in the room — even if you choose to keep us there.
+          </p>
+        </div>
+
+        {stages.map((stage) => (
+          <article class="stage-detail" id={stage.id} data-scroll-label={stage.name}>
+            <div class="stage-detail__head">
+              <div>
+                <div class="stage-detail__kicker">
+                  <StageIcon name={stage.icon} size={24} />
+                  <span class="mono">{stage.number}</span>
+                  <span class="mono">Stage</span>
+                </div>
+                <h2>{stage.name}. <em>{stage.tagline}</em></h2>
+              </div>
+              <p class="stage-detail__lede">{stage.summary}</p>
+            </div>
+
+            <div class="stage-detail__grid">
+              <div>
+                <p class="mono detail-label">What this includes</p>
+                <ul class="detail-list">
+                  {stage.includes.map((item) => <li>{item}</li>)}
+                </ul>
+              </div>
+              <div>
+                <p class="mono detail-label">What you get</p>
+                <ul class="detail-list">
+                  {stage.deliverables.map((item) => <li>{item}</li>)}
+                </ul>
+                <div class="service-tags" aria-label="Services in this stage">
+                  {stage.services.map((service) => <span class="service-tag">{service}</span>)}
+                </div>
+              </div>
+              <div class="stage-detail__signal">
+                <p class="mono">You might need this if</p>
+                <p>{stage.signal}</p>
+              </div>
+            </div>
+          </article>
+        ))}
+
+        <div class="services-extra" id="how" data-scroll-label="The method">
+          <div>
+            <p class="mono eyebrow">The way we travel</p>
+            <h2>Written down, not held together with memory.</h2>
+            <p class="lede mt-2">
+              A good engagement is legible from the outside. We keep the plan, the decisions, and the handover in the same place.
+            </p>
+            <div class="process-list mt-3">
+              {processSteps.map((step) => (
+                <div class="process-step">
+                  <span class="mono">{step.number}</span>
+                  <div>
+                    <h3>{step.title}</h3>
+                    <p>{step.body}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div id="questions" data-scroll-label="Questions">
+            <p class="mono eyebrow">Before we set out</p>
+            <h2>Five questions we ask first.</h2>
+            <p class="lede mt-2">
+              The answers shape the scope more than a feature list does. If we cannot answer these together, we are not ready to quote.
+            </p>
+            <ol class="question-list mt-3">
+              {questions.map((question) => <li><p>{question}</p></li>)}
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <WaveDivider />
+
+  <section class="cta-band" data-scroll-label="Sankalp">
+    <div class="wrap cta-band__grid">
+      <div>
+        <p class="mono eyebrow">The next turn</p>
+        <h2>Set your <em>sankalp.</em></h2>
+        <p class="lede mt-2">
+          Tell us what cannot fail, who uses it, and where the current system hurts. We will take it from there.
+        </p>
+        <div class="cta-band__actions">
+          <a class="btn btn--solid" href="/contact#brief">Set a sankalp <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost" href="/studio">Meet the guide</a>
+        </div>
+      </div>
+      <div class="cta-band__contact">
+        <p class="mono">Or talk to a person</p>
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+        <a href={site.phoneHref}>{site.phoneDisplay}</a>
+        <a href={site.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+      </div>
+    </div>
+  </section>
+</Base>

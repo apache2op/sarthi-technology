@@ -1,0 +1,233 @@
+---
+import Base from "../layouts/Base.astro";
+import SectionHead from "../components/SectionHead.astro";
+import Mandala from "../components/Mandala.astro";
+import WaveDivider from "../components/WaveDivider.astro";
+import { principles, site } from "../data/site";
+---
+
+<Base
+  title="Studio — The name is the promise | Sarthi Technology"
+  description="Sarthi means charioteer. We are an independent software studio built around the handoff — and everything after it."
+  preloadDevanagari
+>
+  <section class="page-hero" data-scroll-label="Studio">
+    <div class="wrap">
+      <div class="page-hero__meta">
+        <p class="mono eyebrow">The guide / 01</p>
+        <span class="mono">Independent software studio · India</span>
+      </div>
+      <h1>The name is <em>the promise.</em></h1>
+      <div class="page-hero__bottom">
+        <p class="lede">
+          Sarthi means charioteer. Not the warrior — the one who knows the road, holds the reins, and stays until the destination.
+        </p>
+        <p class="page-hero__aside">
+          Build / Harden / Run / Care<br />
+          <span>One practice, not a marketplace</span><br />
+          Documentation over dependency
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="studio-name" data-scroll-label="The name">
+    <div class="wrap studio-name__grid">
+      <div class="studio-name__visual">
+        <img
+          class="studio-name__logo"
+          src="/brand/sarthi-logo-gold-320.webp"
+          alt="Sarthi — the charioteer"
+          width="380"
+          height="380"
+          loading="lazy"
+          decoding="async"
+        />
+        <p class="studio-name__word" lang="sa">सारथी</p>
+        <p class="mono studio-name__translit">sārathi <span>· sar-thee</span> · charioteer</p>
+      </div>
+      <div class="studio-name__copy">
+        <p class="mono">The name</p>
+        <h2>Not the warrior. The one who knows the road.</h2>
+        <p>
+          In the Bhagavad Gita, the sarthi is the guide who holds the reins while the warrior keeps his focus. That is the role we take with technology: you stay close to the work only you can do; we keep the vehicle moving.
+        </p>
+        <p class="mono" style="margin-top: 22px;">
+          The name is not a mascot.<br />
+          It is the job description.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" data-scroll-label="The principle">
+    <div class="wrap">
+      <div class="studio-quote">
+        <div class="studio-quote__main">
+          <p class="mono eyebrow">The principle</p>
+          <blockquote>
+            “Knowledge grows when it is <em>shared.</em>”
+          </blockquote>
+          <cite>Ram · Sarthi Technology · public teaching channel</cite>
+        </div>
+        <div class="studio-quote__aside">
+          <p>
+            The archive is where the habit started: draw the parts, label the reasoning, leave the door open. The same habit goes into every engagement.
+          </p>
+          <a class="text-link" href={site.youtube} target="_blank" rel="noopener noreferrer">
+            Watch the archive <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <WaveDivider />
+
+  <section class="section" data-scroll-label="The handoff">
+    <div class="wrap studio-story">
+      <div>
+        <p class="mono eyebrow">Why Sarthi exists</p>
+        <h2>The handoff is the product.</h2>
+      </div>
+      <div class="studio-story__body">
+        <p class="lede">
+          Most software does not fail at the demo. It fails in the handoffs: between the agency and the in-house team, the first release and the maintenance, the code and the person who has to change it next year.
+        </p>
+        <p>
+          Sarthi exists to close that gap. We build the product, put the guardrails in, ship it, and stay for the unglamorous part. Not because maintenance is a business model, but because the product is not finished when the first release is.
+        </p>
+        <p>
+          The studio is deliberately small. The person who scopes the work stays close to the work. Decisions get written down. The goal is a system you can operate without us in the room — even if you choose to keep us by your side.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" data-scroll-label="The practice">
+    <div class="wrap">
+      <SectionHead
+        sheet="The practice / 02"
+        title="Small on purpose. <em>Close to the work.</em>"
+        lede="No layers of account management. No mystery invoices. No black boxes. Just the work, documented well enough to hand over."
+      />
+      <div class="studio-practice">
+        <article class="practice-item">
+          <span class="mono">01</span>
+          <h3>Small on purpose</h3>
+          <p>The fewer hands between a decision and the code, the better. The person who scopes the work stays close to it.</p>
+        </article>
+        <article class="practice-item">
+          <span class="mono">02</span>
+          <h3>Documentation first</h3>
+          <p>Code, infrastructure, and decisions get written down as we go. The work should make sense without us.</p>
+        </article>
+        <article class="practice-item">
+          <span class="mono">03</span>
+          <h3>One guide for the road</h3>
+          <p>Build, harden, run, care. The same studio can hand you the keys and stay for the maintenance.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section standard" data-scroll-label="The standard">
+    <Mandala class="standard__mandala" size={680} />
+    <div class="wrap">
+      <SectionHead
+        sheet="The standard / 03"
+        title="Four habits. <em>Every stage.</em>"
+        lede="These are not values on a wall. They are the things we check before we call a piece of work finished."
+      />
+      <div class="standard__grid">
+        {principles.map((principle) => (
+          <article class="principle">
+            <span class="mono">{principle.number}</span>
+            <div>
+              <h3>{principle.title}</h3>
+              <p>{principle.body}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" data-scroll-label="The ledger">
+    <div class="wrap">
+      <SectionHead
+        sheet="The ledger / 04"
+        title="The practice, <em>in public.</em>"
+        lede="A studio should have something to show. Ours includes a decade of teaching, a small shipped app, and the site you are reading."
+      />
+      <div class="evidence__grid">
+        <div class="artifacts">
+          <a class="artifact" href={site.youtube} target="_blank" rel="noopener noreferrer">
+            <span class="mono artifact__number">01</span>
+            <span>
+              <span class="mono artifact__kicker">Public teaching · since 2016</span>
+              <span class="artifact__title">The teaching archive</span>
+              <span class="artifact__meta">Sarthi Technology on YouTube</span>
+              <span class="artifact__stat">362 lessons · 10.5K subscribers · 2.7M views</span>
+            </span>
+            <span class="artifact__arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="artifact" href={site.playStore} target="_blank" rel="noopener noreferrer">
+            <span class="mono artifact__number">02</span>
+            <span>
+              <span class="mono artifact__kicker">Shipped product</span>
+              <span class="artifact__title">Pro Compass</span>
+              <span class="artifact__meta">Sarthi Technology on Google Play</span>
+              <span class="artifact__stat">100+ downloads · a real Android app</span>
+            </span>
+            <span class="artifact__arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="artifact" href="/#build-receipt">
+            <span class="mono artifact__number">03</span>
+            <span>
+              <span class="mono artifact__kicker">Live specimen</span>
+              <span class="artifact__title">This site</span>
+              <span class="artifact__meta">Built and maintained by Sarthi</span>
+              <span class="artifact__stat">No trackers · no cookies · no client-side UI framework</span>
+            </span>
+            <span class="artifact__arrow" aria-hidden="true">↗</span>
+          </a>
+          <p class="artifacts__note">Public numbers, December 2026.</p>
+        </div>
+        <div class="studio-story__body">
+          <p class="lede">
+            The teaching channel started as a way to explain what I was learning. It became a habit: take the complicated thing, draw it, label the parts, and leave the reasoning visible.
+          </p>
+          <p>
+            That habit is the studio. Sarthi is the client-facing side of the same practice — the same curiosity, the same documentation, the same refusal to leave the hard part unexplained.
+          </p>
+          <p class="mono mt-2">The archive is public. The work is the same.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <WaveDivider />
+
+  <section class="cta-band" data-scroll-label="Sankalp">
+    <div class="wrap cta-band__grid">
+      <div>
+        <p class="mono eyebrow">The next turn</p>
+        <h2>Set your <em>sankalp.</em></h2>
+        <p class="lede mt-2">
+          A short intention is enough. We will read it and reply by email.
+        </p>
+        <div class="cta-band__actions">
+          <a class="btn btn--solid" href="/contact#brief">Set a sankalp <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost" href="/services">Read the path</a>
+        </div>
+      </div>
+      <div class="cta-band__contact">
+        <p class="mono">Or talk to a person</p>
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+        <a href={site.phoneHref}>{site.phoneDisplay}</a>
+        <a href={site.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+      </div>
+    </div>
+  </section>
+</Base>

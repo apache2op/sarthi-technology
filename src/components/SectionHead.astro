@@ -1,0 +1,20 @@
+---
+type Props = {
+  sheet: string;
+  title: string;
+  lede?: string;
+  class?: string;
+};
+
+const { sheet, title, lede, class: className = "" } = Astro.props;
+---
+
+<div class={`section-head ${className}`.trim()}>
+  <div class="section-head__sheet">
+    <p class="mono">{sheet}</p>
+  </div>
+  <div class="section-head__title">
+    <h2 set:html={title} />
+  </div>
+  {lede && <p class="section-head__lede lede">{lede}</p>}
+</div>

@@ -1,0 +1,33 @@
+---
+import Base from "../layouts/Base.astro";
+import StageIcon from "../components/StageIcon.astro";
+---
+
+<Base
+  title="Wrong turn — Sarthi Technology"
+  description="That page is not here. The path still goes home."
+  noindex
+>
+  <section class="not-found">
+    <div class="wrap not-found__grid">
+      <div>
+        <p class="mono eyebrow">Error 404 / A wrong turn</p>
+        <h1>A wrong <em>turn.</em></h1>
+        <p class="lede mt-2">
+          The page you were looking for is not here. The path still goes home.
+        </p>
+        <div class="not-found__actions">
+          <a class="btn btn--solid" href="/">Back to the start <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost" href="/services">Read the path</a>
+        </div>
+      </div>
+      <aside class="not-found__aside">
+        <StageIcon name="conch" size={42} />
+        <p class="mono mt-2">Sarthi Technology / The guide for the digital road</p>
+        <p class="mt-2">
+          Try the <a href="/services">path</a>, the <a href="/studio">studio</a>, or <a href="/contact">set a sankalp</a>.
+        </p>
+      </aside>
+    </div>
+  </section>
+</Base>

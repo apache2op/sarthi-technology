@@ -1,0 +1,29 @@
+---
+type Props = {
+  size?: number;
+  class?: string;
+};
+
+const { size = 28, class: className = "" } = Astro.props;
+---
+
+<svg
+  class={`route-glyph ${className}`.trim()}
+  width={size}
+  height={size}
+  viewBox="0 0 32 32"
+  fill="none"
+  aria-hidden="true"
+  focusable="false"
+>
+  <circle cx="16" cy="16" r="15" stroke="currentColor" stroke-opacity="0.42" stroke-width="1" />
+  <path
+    d="M9.5 22.5V17.2C9.5 14.3 11.4 12.7 14.2 12.7H17.7C20.5 12.7 22.4 11.1 22.4 8.2"
+    stroke="currentColor"
+    stroke-width="1.35"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <circle cx="9.5" cy="22.5" r="1.7" fill="currentColor" />
+  <path d="M20.5 9.9L22.6 7.8L24.7 9.9" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

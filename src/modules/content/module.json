@@ -1,0 +1,9 @@
+{
+  "name": "content",
+  "version": "1.0.0",
+  "enabled": true,
+  "description": "Hero and editorial content, exposed through a repository and a static API boundary.",
+  "dependsOn": [],
+  "provides": ["content.hero"],
+  "entry": "application/get-hero.ts"
+}

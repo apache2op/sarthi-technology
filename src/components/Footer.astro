@@ -1,0 +1,67 @@
+---
+import { site } from "../data/site";
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer" data-scroll-label="Sarthi">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-intro">
+        <p class="mono">Sarthi Technology / Independent software studio / India</p>
+        <h2>Software for the <em>long road.</em></h2>
+      </div>
+      <div class="footer-brand">
+        <img
+          class="footer-logo"
+          src="/brand/sarthi-logo-gold-320.webp"
+          alt="Sarthi — the charioteer"
+          width="320"
+          height="320"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+    </div>
+
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h3>Site</h3>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/services">Services</a></li>
+          <li><a href="/studio">Studio</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Elsewhere</h3>
+        <ul>
+          <li><a href={site.youtube} target="_blank" rel="noopener noreferrer">YouTube<span aria-hidden="true">↗</span></a></li>
+          <li><a href={site.playStore} target="_blank" rel="noopener noreferrer">Google Play<span aria-hidden="true">↗</span></a></li>
+          <li><a href={site.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp<span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Small print</h3>
+        <ul>
+          <li><a href="/privacy">Privacy</a></li>
+          <li><a href="/contact#brief">Set a sankalp</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© {year} Sarthi Technology. All rights reserved.</p>
+      <div class="footer-colophon">
+        <p class="mono">No trackers · No cookies · No third-party scripts</p>
+        <a class="mono" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-watermark" aria-hidden="true">
+    <img src="/brand/sarthi-symbol-gold-240.webp" alt="" width="700" height="700" loading="lazy" decoding="async" />
+  </div>
+</footer>

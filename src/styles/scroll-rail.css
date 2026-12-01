@@ -1,0 +1,123 @@
+html.js {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html.js::-webkit-scrollbar,
+html.js body::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
+.scroll-rail {
+  --scroll-progress: 0;
+  position: fixed;
+  top: 50%;
+  right: clamp(12px, 1.6vw, 22px);
+  z-index: 90;
+  width: 2px;
+  height: min(34vh, 300px);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-50%);
+  transition: opacity 380ms var(--ease-soft), visibility 380ms var(--ease-soft);
+  pointer-events: none;
+}
+
+.scroll-rail.is-ready {
+  opacity: 1;
+  visibility: visible;
+}
+
+.scroll-rail__track,
+.scroll-rail__fill {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 2px;
+  height: 100%;
+  border-radius: 2px;
+}
+
+.scroll-rail__track {
+  background: rgba(200, 158, 50, 0.28);
+}
+
+.scroll-rail__fill {
+  background: var(--gold);
+  transform: scaleY(var(--scroll-progress));
+  transform-origin: 0 0;
+}
+
+.scroll-rail__dot {
+  position: absolute;
+  top: calc(var(--scroll-progress) * 100%);
+  right: -3px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow:
+    0 0 0 1px rgba(245, 224, 197, 0.45),
+    0 0 0 4px rgba(200, 158, 50, 0.12);
+  transform: translateY(-50%);
+}
+
+.scroll-rail__label {
+  position: absolute;
+  top: calc(var(--scroll-progress) * 100%);
+  right: 16px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 5px 8px;
+  border: 1px solid rgba(200, 158, 50, 0.42);
+  background: rgba(21, 16, 11, 0.94);
+  color: var(--gold-light);
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(4px, -50%);
+  transition:
+    opacity 220ms var(--ease-soft),
+    transform 220ms var(--ease-soft);
+}
+
+.scroll-rail.is-label-visible .scroll-rail__label {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+
+html:not(.js) .scroll-rail {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .scroll-rail {
+    right: 8px;
+    height: min(26vh, 210px);
+  }
+
+  .scroll-rail__label {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-rail,
+  .scroll-rail__label {
+    transition: none;
+  }
+}
+
+@media print {
+  .scroll-rail {
+    display: none;
+  }
+}

@@ -1,0 +1,218 @@
+---
+import Base from "../layouts/Base.astro";
+import HeroWheel from "../components/HeroWheel.astro";
+import Mandala from "../components/Mandala.astro";
+import StageIcon from "../components/StageIcon.astro";
+import ServiceRecord from "../components/ServiceRecord.astro";
+import BuildReceipt from "../components/BuildReceipt.astro";
+import SectionHead from "../components/SectionHead.astro";
+import WaveDivider from "../components/WaveDivider.astro";
+import { artifacts, principles, stages, site } from "../data/site";
+import { getHeroContent } from "../modules/content/application/get-hero";
+import { readFileSync } from "node:fs";
+
+const hero = getHeroContent();
+const chakraSvg = readFileSync("public/brand/ratha-chakra.svg", "utf8");
+const motes = Array.from({ length: 14 }, (_, i) => ({
+  left: `${7 + ((i * 37) % 86)}%`,
+  top: `${18 + ((i * 29) % 67)}%`,
+  delay: `${(i * 1.7) % 9}s`,
+  duration: `${18 + (i % 5) * 2.5}s`,
+  size: `${2 + (i % 3)}px`,
+}));
+---
+
+<Base
+  title="Sarthi Technology — Every journey needs a sarthi"
+  description={site.description}
+  ogTitle="Sarthi Technology — Every journey needs a sarthi"
+  ogDescription="Build, harden, run, and care for web and mobile products. One studio for the whole road."
+>
+  <section class="hero" data-hero data-scroll-label="The invitation">
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <p class="mono eyebrow">{hero.eyebrow}</p>
+        <h1>
+          {hero.headline.before} <em>{hero.headline.emphasis}</em>{hero.headline.after}
+        </h1>
+        <p class="hero__lede">{hero.lede}</p>
+        <div class="hero__actions">
+          <a class="btn btn--solid" href={hero.primaryCta.href}>{hero.primaryCta.label} <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost" href={hero.secondaryCta.href}>{hero.secondaryCta.label}</a>
+        </div>
+        <div class="hero__meta" aria-label="What we do">
+          {hero.meta.map((item) => <span class="mono">{item}</span>)}
+        </div>
+      </div>
+
+      <div class="hero__figure" data-hero-visual>
+        <div class="hero__motes" aria-hidden="true">
+          {motes.map((mote) => (
+            <span
+              class="hero__mote"
+              style={`left:${mote.left};top:${mote.top};width:${mote.size};height:${mote.size};--mote-delay:${mote.delay};--mote-duration:${mote.duration};`}
+            />
+          ))}
+        </div>
+
+        <HeroWheel />
+      </div>
+    </div>
+
+    <button class="motion-toggle" type="button" data-motion-toggle aria-pressed="false">
+      <span class="motion-toggle__icon" data-motion-icon aria-hidden="true">Ⅱ</span>
+      <span data-motion-label>Pause motion</span>
+    </button>
+
+    <div class="hero__chakra" aria-hidden="true" set:html={chakraSvg}></div>
+  </section>
+
+  <WaveDivider class="wave-divider--paper" />
+
+  <section class="section handoff" id="handoff" data-scroll-label="The road">
+    <div class="wrap">
+      <SectionHead
+        sheet="The road / 02"
+        title="The road is longer than the <em>launch.</em>"
+        lede="Most software is celebrated at the first release. The real journey begins after — when real people use it, real load arrives, and something breaks at an inconvenient hour."
+      />
+      <div class="handoff__grid">
+        <div class="handoff__statement">
+          <p class="handoff__quote">The most expensive part of software is often the part nobody owns.</p>
+          <p class="small">Sarthi is built for the handoff — and for making the first release hold up in the long run.</p>
+        </div>
+        <ol class="failure-list">
+          <li><span class="mono">01</span><p>The deploy steps live in one person's head.</p></li>
+          <li><span class="mono">02</span><p>The backups have never been restored.</p></li>
+          <li><span class="mono">03</span><p>The next change starts with an archaeology project.</p></li>
+          <li><span class="mono">04</span><p>Everyone knows it is fragile. Nobody owns it.</p></li>
+        </ol>
+      </div>
+      <div class="handoff__foot">
+        <p>
+          These are not client stories. They are the pattern. We build the system, the documentation, and the habits that keep it from becoming one.
+        </p>
+        <p class="mono">
+          One guide<br />
+          From first commit<br />
+          to year five<br />
+          No black boxes
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="path" data-scroll-label="The path">
+    <div class="wrap">
+      <SectionHead
+        sheet="The path / 03"
+        title="Four stages. <em>One guide.</em>"
+        lede="Build the vehicle. Forge the armour. Hold the reins. Keep the lamp. Every stage is designed to make the next one less fragile."
+      />
+      <div class="stage-table">
+        {stages.map((stage) => (
+          <a class="stage-row" href={`/services#${stage.id}`}>
+            <span class="stage-row__mark">
+              <StageIcon name={stage.icon} size={28} />
+              <span class="mono stage-row__number">{stage.number}</span>
+            </span>
+            <span>
+              <span class="stage-row__name">{stage.name}</span>
+              <span class="stage-row__tagline">{stage.tagline}</span>
+            </span>
+            <span class="stage-row__summary">{stage.summary}</span>
+            <span class="stage-row__services">
+              {stage.services.map((service) => <span>{service}</span>)}
+            </span>
+            <span class="stage-row__arrow" aria-hidden="true">↗</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <ServiceRecord />
+
+  <section class="section" id="evidence" data-scroll-label="The ledger">
+    <div class="wrap">
+      <SectionHead
+        sheet="The ledger / 05"
+        title="No borrowed <em>crowns.</em>"
+        lede="We are a small studio. We would rather show you what we have actually made than wear someone else's crest."
+      />
+      <div class="evidence__grid">
+        <div>
+          <div class="artifacts">
+            {artifacts.map((artifact) => (
+              <a
+                class="artifact"
+                href={artifact.href}
+                target={artifact.external ? "_blank" : undefined}
+                rel={artifact.external ? "noopener noreferrer" : undefined}
+              >
+                <span class="mono artifact__number">{artifact.number}</span>
+                <span>
+                  <span class="mono artifact__kicker">{artifact.kicker}</span>
+                  <span class="artifact__title">{artifact.title}</span>
+                  <span class="artifact__meta">{artifact.meta}</span>
+                  <span class="artifact__stat">{artifact.stat}</span>
+                </span>
+                <span class="artifact__arrow" aria-hidden="true">{artifact.external ? "↗" : "↓"}</span>
+              </a>
+            ))}
+          </div>
+          <p class="artifacts__note">
+            Public numbers, December 2026. The ledger is measured live in your browser. No borrowed case studies.
+          </p>
+        </div>
+        <BuildReceipt />
+      </div>
+    </div>
+  </section>
+
+  <WaveDivider class="wave-divider--gold" />
+
+  <section class="section standard" data-scroll-label="The standard">
+    <Mandala class="standard__mandala" size={680} />
+    <div class="wrap">
+      <SectionHead
+        sheet="The standard / 06"
+        title="Nothing important should live only in our heads."
+        lede="A product is easier to trust when the work behind it is legible. These are the four habits we bring to every stage."
+      />
+      <div class="standard__grid">
+        {principles.map((principle) => (
+          <article class="principle">
+            <span class="mono">{principle.number}</span>
+            <div>
+              <h3>{principle.title}</h3>
+              <p>{principle.body}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band" data-scroll-label="Sankalp">
+    <div class="wrap cta-band__grid">
+      <div>
+        <p class="mono eyebrow">The next turn / 07</p>
+        <h2>Set your <em>sankalp.</em></h2>
+        <p class="lede mt-2">
+          A sankalp is an intention. Tell us what you're building and where you want to go. We'll reply by email.
+        </p>
+        <div class="cta-band__actions">
+          <a class="btn btn--solid" href="/contact#brief">Set a sankalp <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost" href="/services">Read the path</a>
+        </div>
+      </div>
+      <div class="cta-band__contact">
+        <p class="mono">Or talk to a person</p>
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+        <a href={site.phoneHref}>{site.phoneDisplay}</a>
+        <a href={site.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+      </div>
+    </div>
+  </section>
+</Base>

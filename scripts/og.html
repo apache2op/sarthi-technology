@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @font-face {
+        font-family: "Cormorant Garamond";
+        src: url("../public/fonts/cormorant-garamond-400-normal-latin.woff2") format("woff2");
+        font-weight: 400 600;
+      }
+      @font-face {
+        font-family: "Cormorant Garamond";
+        src: url("../public/fonts/cormorant-garamond-400-italic-latin.woff2") format("woff2");
+        font-weight: 400 500;
+        font-style: italic;
+      }
+      @font-face {
+        font-family: "Barlow";
+        src: url("../public/fonts/barlow-400-normal-latin.woff2") format("woff2");
+        font-weight: 400;
+      }
+      @font-face {
+        font-family: "Space Grotesk";
+        src: url("../public/fonts/space-grotesk-400-normal-latin.woff2") format("woff2");
+        font-weight: 400 500;
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; width: 1200px; height: 630px; }
+      body {
+        background: #f5e0c5;
+        color: #3a1d2c;
+        font-family: "Barlow", sans-serif;
+        overflow: hidden;
+        position: relative;
+      }
+      body::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        opacity: 0.045;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      }
+      .frame {
+        position: absolute;
+        inset: 26px;
+        border: 1px solid rgba(58, 29, 44, 0.28);
+      }
+      .top {
+        position: absolute;
+        top: 52px;
+        left: 62px;
+        right: 62px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 10px;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: #6b4a34;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .brand img { width: 82px; height: 52px; object-fit: contain; object-position: left center; }
+      .brand-name {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 32px;
+        font-weight: 600;
+        letter-spacing: -0.025em;
+        text-transform: none;
+        color: #3a1d2c;
+      }
+      .brand-sub { color: #8a5a00; letter-spacing: 0.2em; }
+      .hero {
+        position: absolute;
+        left: 62px;
+        top: 150px;
+        width: 690px;
+      }
+      .eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 10px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #8a5a00;
+      }
+      .eyebrow::before { content: ""; width: 30px; height: 1px; background: #c89e32; }
+      h1 {
+        margin: 20px 0 0;
+        font-family: "Cormorant Garamond", serif;
+        font-size: 90px;
+        line-height: 0.9;
+        letter-spacing: -0.03em;
+        font-weight: 500;
+        max-width: 650px;
+      }
+      h1 em { color: #a23a1a; }
+      .sub {
+        margin-top: 22px;
+        max-width: 500px;
+        font-size: 17px;
+        line-height: 1.45;
+        color: #5a3a2a;
+      }
+      .bottom {
+        position: absolute;
+        left: 62px;
+        bottom: 46px;
+        right: 62px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-top: 1px solid rgba(58, 29, 44, 0.25);
+        padding-top: 16px;
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 10px;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+        color: #6b4a34;
+      }
+      .bottom strong { color: #3a1d2c; font-weight: 500; }
+      .medallion {
+        position: absolute;
+        right: 62px;
+        top: 108px;
+        width: 410px;
+        height: 410px;
+        border-radius: 50%;
+        background: #15100b;
+        border: 1px solid #c89e32;
+        box-shadow: 0 0 0 1px rgba(200, 158, 50, 0.3), 0 0 0 18px rgba(245, 224, 197, 0.5), 0 0 0 19px rgba(200, 158, 50, 0.35);
+        display: grid;
+        place-items: center;
+      }
+      .medallion::before {
+        content: "";
+        position: absolute;
+        inset: 12px;
+        border: 1px solid rgba(227, 195, 106, 0.28);
+        border-radius: 50%;
+      }
+      .medallion img { width: 330px; height: auto; object-fit: contain; }
+      .caption {
+        position: absolute;
+        right: 62px;
+        top: 540px;
+        width: 410px;
+        text-align: center;
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 10px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #8a5a00;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="frame"></div>
+    <div class="top">
+      <div class="brand">
+        <img src="../public/brand/sarthi-symbol-wide-bronze.png" alt="" />
+        <span class="brand-name">Sarthi</span>
+        <span class="brand-sub">Technology</span>
+      </div>
+      <span>Guides for the digital road</span>
+    </div>
+
+    <div class="hero">
+      <div class="eyebrow">Independent software studio · India</div>
+      <h1>Every journey needs a <em>sarthi.</em></h1>
+      <p class="sub">Build, harden, run, and care for web and mobile products. One studio for the whole road.</p>
+    </div>
+
+    <div class="medallion">
+      <img src="../public/brand/sarthi-symbol-wide-gold.png" alt="" />
+    </div>
+    <div class="caption">The wheel turns · The guide remains</div>
+
+    <div class="bottom">
+      <span><strong>sarthi.technology</strong> · info@sarthi.technology</span>
+      <span>Build / Harden / Run / Care</span>
+    </div>
+  </body>
+</html>

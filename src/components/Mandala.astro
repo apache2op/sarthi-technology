@@ -1,0 +1,48 @@
+---
+type Props = {
+  class?: string;
+  size?: number;
+};
+
+const { class: className = "", size = 520 } = Astro.props;
+const petals = Array.from({ length: 12 }, (_, i) => i * 30);
+
+const petal = (angle: number) => {
+  const rad = (angle * Math.PI) / 180;
+  const x = 260 + Math.cos(rad) * 150;
+  const y = 260 + Math.sin(rad) * 150;
+  const x2 = 260 + Math.cos(rad) * 238;
+  const y2 = 260 + Math.sin(rad) * 238;
+  const spread = 16;
+  const ax = 260 + Math.cos(((angle - spread) * Math.PI) / 180) * 68;
+  const ay = 260 + Math.sin(((angle - spread) * Math.PI) / 180) * 68;
+  const bx = 260 + Math.cos(((angle + spread) * Math.PI) / 180) * 68;
+  const by = 260 + Math.sin(((angle + spread) * Math.PI) / 180) * 68;
+  return `M ${ax.toFixed(1)} ${ay.toFixed(1)} Q ${x.toFixed(1)} ${y.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)} Q ${x.toFixed(1)} ${y.toFixed(1)} ${bx.toFixed(1)} ${by.toFixed(1)} Z`;
+};
+---
+
+<svg
+  class={`mandala ${className}`.trim()}
+  width={size}
+  height={size}
+  viewBox="0 0 520 520"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="0.9"
+  aria-hidden="true"
+  focusable="false"
+>
+  <circle cx="260" cy="260" r="248" />
+  <circle cx="260" cy="260" r="238" stroke-dasharray="2 7" />
+  <circle cx="260" cy="260" r="176" />
+  <circle cx="260" cy="260" r="86" />
+  <circle cx="260" cy="260" r="10" />
+  {petals.map((angle) => <path d={petal(angle)} />)}
+  {petals.map((angle) => {
+    const rad = (angle * Math.PI) / 180;
+    const x = 260 + Math.cos(rad) * 238;
+    const y = 260 + Math.sin(rad) * 238;
+    return <circle cx={x} cy={y} r="2.4" fill="currentColor" stroke="none" />;
+  })}
+</svg>

@@ -1,0 +1,185 @@
+---
+import { stages } from "../data/site";
+import Mandala from "./Mandala.astro";
+
+const C = 320;
+const R = 300;
+const rad = (deg: number) => (deg * Math.PI) / 180;
+const polar = (r: number, deg: number) => [
+  C + r * Math.cos(rad(deg)),
+  C + r * Math.sin(rad(deg)),
+];
+const pathArc = (r: number, start: number, end: number) => {
+  const [x1, y1] = polar(r, start);
+  const [x2, y2] = polar(r, end);
+  return `M ${x1.toFixed(2)} ${y1.toFixed(2)} A ${r} ${r} 0 0 1 ${x2.toFixed(2)} ${y2.toFixed(2)}`;
+};
+const ringSegment = (outer: number, inner: number, start: number, end: number) => {
+  const [ox1, oy1] = polar(outer, start);
+  const [ox2, oy2] = polar(outer, end);
+  const [ix2, iy2] = polar(inner, end);
+  const [ix1, iy1] = polar(inner, start);
+  return `M ${ox1.toFixed(2)} ${oy1.toFixed(2)} A ${outer} ${outer} 0 0 1 ${ox2.toFixed(2)} ${oy2.toFixed(2)} L ${ix2.toFixed(2)} ${iy2.toFixed(2)} A ${inner} ${inner} 0 0 0 ${ix1.toFixed(2)} ${iy1.toFixed(2)} Z`;
+};
+
+const quadrants = [
+  { id: "build", start: -135, end: -45, mid: -90 },
+  { id: "harden", start: -45, end: 45, mid: 0 },
+  { id: "run", start: 45, end: 135, mid: 90 },
+  { id: "care", start: 135, end: 225, mid: 180 },
+];
+
+const spokes = Array.from({ length: 32 }, (_, i) => {
+  const angle = -90 + i * 11.25;
+  const normalised = ((angle + 360) % 360);
+  const quadrant =
+    normalised >= 315 || normalised < 45
+      ? "build"
+      : normalised < 135
+        ? "harden"
+        : normalised < 225
+          ? "run"
+          : "care";
+  const [x1, y1] = polar(82, angle);
+  const [x2, y2] = polar(252, angle);
+  return { x1, y1, x2, y2, quadrant };
+});
+
+const ticks = Array.from({ length: 60 }, (_, i) => {
+  const angle = -90 + i * 6;
+  const major = i % 5 === 0;
+  const [x1, y1] = polar(major ? 283 : 290, angle);
+  const [x2, y2] = polar(299, angle);
+  return { x1, y1, x2, y2, major };
+});
+
+const stageLinks = [
+  { ...stages[0], position: "build" },
+  { ...stages[1], position: "harden" },
+  { ...stages[2], position: "run" },
+  { ...stages[3], position: "care" },
+];
+---
+
+<div class="wheel-figure" data-wheel>
+  <div class="wheel">
+    <div class="hero__mandala-wrap" aria-hidden="true">
+      <Mandala class="hero__mandala" size={720} />
+    </div>
+
+    <svg class="wheel__svg" viewBox="0 0 640 640" aria-hidden="true" focusable="false">
+      <circle class="wheel__rim" cx={C} cy={C} r={R} />
+      <circle class="wheel__rim-inner" cx={C} cy={C} r="292" />
+      <circle cx={C} cy={C} r="292" fill="#e9e1d3" opacity="0.32" />
+      <circle class="wheel__rim-inner" cx={C} cy={C} r="266" />
+
+      <g class="wheel__construction">
+        <line x1="20" y1={C} x2="620" y2={C}></line>
+        <line x1={C} y1="20" x2={C} y2="620"></line>
+        <circle cx={C} cy={C} r="82"></circle>
+        <circle cx={C} cy={C} r="252"></circle>
+      </g>
+
+      {quadrants.map((q) => (
+        <path
+          class="wheel__quadrant"
+          data-quadrant={q.id}
+          d={ringSegment(252, 82, q.start + 3, q.end - 3)}
+        />
+      ))}
+
+      {ticks.map((t) => (
+        <line
+          class:list={["wheel__tick", { "wheel__tick--major": t.major }]}
+          x1={t.x1}
+          y1={t.y1}
+          x2={t.x2}
+          y2={t.y2}
+        />
+      ))}
+
+      {spokes.map((s) => (
+        <line
+          class="wheel__spoke"
+          data-quadrant={s.quadrant}
+          x1={s.x1}
+          y1={s.y1}
+          x2={s.x2}
+          y2={s.y2}
+        />
+      ))}
+
+      <circle class="wheel__rim" cx={C} cy={C} r="68" />
+      <circle class="wheel__rim-inner" cx={C} cy={C} r="58" />
+
+      {quadrants.map((q) => {
+        const [x, y] = polar(277, q.mid);
+        return <circle class="wheel__waypoint" data-quadrant={q.id} cx={x} cy={y} r="5" />;
+      })}
+
+      {quadrants.map((q, index) => {
+        const labelPositions: Record<string, { x: number; y: number; anchor: "start" | "middle" | "end" }> = {
+          build: { x: C, y: 96, anchor: "middle" },
+          harden: { x: 548, y: 324, anchor: "end" },
+          run: { x: C, y: 548, anchor: "middle" },
+          care: { x: 92, y: 324, anchor: "start" },
+        };
+        const pos = labelPositions[q.id];
+        return (
+          <text
+            class="wheel__stage-label"
+            data-quadrant={q.id}
+            x={pos.x}
+            y={pos.y}
+            text-anchor={pos.anchor}
+          >
+            {String(index + 1).padStart(2, "0")} {stages[index].name}
+          </text>
+        );
+      })}
+
+      <path d={pathArc(277, -138, -42)} stroke="rgba(23,22,16,.25)" stroke-width="1" fill="none" />
+      <path d={pathArc(277, -42, 42)} stroke="rgba(23,22,16,.25)" stroke-width="1" fill="none" />
+      <path d={pathArc(277, 42, 138)} stroke="rgba(23,22,16,.25)" stroke-width="1" fill="none" />
+      <path d={pathArc(277, 138, 222)} stroke="rgba(23,22,16,.25)" stroke-width="1" fill="none" />
+    </svg>
+
+    <div class="wheel__hub wheel__hub--medallion">
+      <span class="wheel__medallion" aria-hidden="true">
+        <img
+          src="/brand/sarthi-symbol-wide-gold-240.webp"
+          alt=""
+          width="240"
+          height="156"
+          loading="lazy"
+          decoding="async"
+          fetchpriority="low"
+        />
+      </span>
+      <span class="wheel__hub-brand mono">Sarthi · The guide</span>
+    </div>
+  </div>
+
+  <div class="wheel__stages">
+    {stageLinks.map((stage) => (
+      <a
+        class={`wheel__stage wheel__stage--${stage.position}`}
+        href={`/services#${stage.id}`}
+        data-wheel-stage={stage.id}
+        data-name={stage.name}
+        data-desc={stage.tagline}
+      >
+        <span class="wheel__stage-top">
+          <span>{stage.number}</span>
+          <span>Stage</span>
+        </span>
+        <span class="wheel__stage-name">{stage.name}</span>
+        <span class="wheel__stage-desc">{stage.tagline}</span>
+      </a>
+    ))}
+  </div>
+
+  <p class="wheel__caption mono">
+    <span>Fig. 01</span> — The wheel turns. The guide remains.
+  </p>
+</div>

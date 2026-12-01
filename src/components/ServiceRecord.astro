@@ -1,0 +1,111 @@
+---
+import { serviceRecord } from "../data/site";
+import { plateMobileLayers, renderPlate } from "../lib/plate";
+
+const plate = renderPlate();
+---
+
+<section class="record" id="service-record" data-record data-scroll-label="The record">
+  <div class="wrap">
+    <div class="record__head">
+      <div class="section-head__sheet">
+        <p class="mono">The yatra / 04</p>
+      </div>
+      <div class="section-head__title">
+        <h2>The first <em>1,000 days.</em></h2>
+      </div>
+      <p class="record__intro">
+        A product does not stay launched. It changes. This is the kind of work we plan for — and the order we do it in.
+      </p>
+    </div>
+
+    <div class="record__timeline">
+      <div class="record__tabs" role="tablist" aria-label="Service record timeline">
+        {serviceRecord.map((entry, i) => (
+          <button
+            class="record__tab"
+            id={`record-tab-${i + 1}`}
+            type="button"
+            role="tab"
+            aria-selected={i === 0 ? "true" : "false"}
+            aria-controls="record-log"
+            tabindex={i === 0 ? 0 : -1}
+            data-record-tab
+            data-day={i + 1}
+          >
+            {entry.day}
+          </button>
+        ))}
+      </div>
+      <div class="record__progress" aria-hidden="true"><span></span></div>
+    </div>
+
+    <div class="record__body">
+      <div class="record__plate-wrap">
+        <Fragment set:html={plate} />
+
+        <div class="plate-mobile" aria-hidden="true">
+          {plateMobileLayers.map((layer) => (
+            <div class="plate-mobile__layer">
+              <span class="mono">{layer.label}</span>
+              <div class="plate-mobile__chips">
+                {layer.parts.map((part) => (
+                  <span
+                    class:list={["plate-mobile__chip", { "is-on": part.from <= 1 }]}
+                    data-part={part.part}
+                    data-from={part.from}
+                  >
+                    {part.label}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div class="record__foot">
+          <div class="record__legend mono">
+            <span><i></i> In service</span>
+            <span><i></i> Not yet</span>
+            <span><i class="is-new"></i> Changed this stage</span>
+          </div>
+          <a class="text-link" href="/services">Walk the path <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+
+      <div class="record__log" id="record-log" role="tabpanel" aria-labelledby="record-tab-1">
+        <div class="record__log-top">
+          <div>
+            <p class="record__log-index" data-record-index>01 / 05</p>
+            <p class="record__log-day" data-record-day>Day 01</p>
+          </div>
+          <span class="mono">The yatra<br />001</span>
+        </div>
+
+        {serviceRecord.map((entry, i) => (
+          <div
+            class:list={["record__log-item", { "is-on": i === 0 }]}
+            data-record-entry
+            data-day={i + 1}
+          >
+            <h3>{entry.title}</h3>
+            <p>{entry.body}</p>
+            <div class="record__parts">
+              {entry.parts.map((part) => <span class="record__part">{part}</span>)}
+            </div>
+          </div>
+        ))}
+
+        <div class="record__log-foot">
+          <button class="record__play" type="button" data-record-play aria-pressed="false">
+            <span class="record__play-icon" data-record-play-icon aria-hidden="true">▶</span>
+            <span data-record-play-label>Play the first 1,000 days</span>
+          </button>
+          <span class="mono">Illustrative system<br />No client data</span>
+        </div>
+
+        <p class="sr-only" aria-live="polite" data-record-status></p>
+      </div>
+    </div>
+  </div>
+</section>

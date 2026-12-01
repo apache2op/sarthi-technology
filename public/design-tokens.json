@@ -1,0 +1,52 @@
+{
+  "name": "Sarthi Technology",
+  "version": "1.0.0",
+  "description": "Cream, ink, turmeric gold, saffron, forest and night. A manuscript-inspired software studio.",
+  "colors": {
+    "paper": "#F5E0C5",
+    "paper-2": "#EAD5B5",
+    "paper-3": "#D3C7B3",
+    "ink": "#3A1D2C",
+    "ink-2": "#5A3A2A",
+    "ink-3": "#6B4A34",
+    "gold": "#C89E32",
+    "gold-light": "#E3C36A",
+    "gold-dark": "#8A5A00",
+    "saffron": "#C47837",
+    "ochre": "#A23A1A",
+    "forest": "#2C4A3B",
+    "forest-deep": "#1F352B",
+    "night": "#15100B",
+    "cream": "#F5E0C5",
+    "cream-2": "#D8C3A5"
+  },
+  "typography": {
+    "display": { "family": "Cormorant Garamond", "weights": "400–600", "use": "headlines, quotations, stage names" },
+    "body": { "family": "Barlow", "weights": "400–600", "use": "body copy, UI labels" },
+    "label": { "family": "Space Grotesk", "weights": "400–500", "use": "microcopy, sheet numbers, buttons" },
+    "devanagari": { "family": "Noto Serif Devanagari", "weights": "400–600", "use": "सारथी and Devanagari accents" }
+  },
+  "spacing": {
+    "page-gutter": "clamp(20px, 4vw, 64px)",
+    "section-y": "clamp(76px, 9vw, 140px)",
+    "header-height": "76px",
+    "radius": "0px"
+  },
+  "motion": {
+    "ease": "cubic-bezier(0.22, 1, 0.36, 1)",
+    "micro": "120–220ms",
+    "structural": "260–420ms",
+    "chakra": "40s linear infinite; pause control; static under reduced motion",
+    "footer-nav": "160ms ease-soft; cream to gold",
+    "scroll-rail": "progress-linked gold rail; 220ms section-label fade; hides native scrollbar only with JS",
+    "rule": "No scroll hijacking. No mandatory intro. Every long loop has a pause control."
+  },
+  "logo": {
+    "full": "/brand/sarthi-logo-gold.png",
+    "full-ink": "/brand/sarthi-logo-bronze.png",
+    "symbol": "/brand/sarthi-symbol-wide-gold.png",
+    "symbol-bronze": "/brand/sarthi-symbol-wide-bronze.png",
+    "favicon": "/brand/favicon-192.png",
+    "hero-chakra": "/brand/ratha-chakra.svg"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "eyebrow": "Sarthi Technology · Guides for the digital road",
+  "headline": {
+    "before": "Every journey needs a",
+    "emphasis": "sarthi",
+    "after": "."
+  },
+  "lede": "A sarthi knows the road, holds the reins, and stays until the destination. We build, harden, run, and care for the software your business depends on — one studio for the whole road.",
+  "primaryCta": {
+    "label": "Set your sankalp",
+    "href": "/contact#brief"
+  },
+  "secondaryCta": {
+    "label": "See the road ahead",
+    "href": "#service-record"
+  },
+  "meta": ["Build", "Harden", "Run", "Care"],
+  "scene": {
+    "variant": "banyan-gopuram",
+    "caption": "The wheel turns. The guide remains."
+  }
+}

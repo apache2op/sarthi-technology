@@ -1,0 +1,12 @@
+---
+type Props = {
+  class?: string;
+  label?: string;
+};
+
+const { class: className = "" } = Astro.props;
+---
+
+<div class={`motion-safe ${className}`.trim()} data-motion-safe>
+  <slot />
+</div>

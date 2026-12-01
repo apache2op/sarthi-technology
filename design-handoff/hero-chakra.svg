@@ -1,0 +1,70 @@
+<svg class="ratha-chakra" xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
+  <style>
+    .ratha-chakra line, .ratha-chakra circle, .ratha-chakra path { vector-effect: non-scaling-stroke; }
+  </style>
+  <g fill="none" stroke="#C89E32" stroke-linecap="round">
+    <circle cx="400" cy="400" r="356" stroke-width="2.4" opacity=".95" />
+    <circle cx="400" cy="400" r="332" stroke-width="1.8" opacity=".55" />
+    <g stroke-width="2" opacity=".5">
+      <line x1="400" y1="48" x2="400" y2="64" transform="rotate(0 400 400)" />
+      <line x1="400" y1="48" x2="400" y2="64" transform="rotate(15 400 400)" />
+      <line x1="400" y1="48" x2="400" y2="64" transform="rotate(30 400 400)" />
+      <line x1="400" y1="48" x2="400" y2="64" transform="rotate(45 400 400)" />
+      <line x1="400" y1="48" x2="400" y2="64" transform="rotate(60 400 400)" />
+      <line x1="400" y1="48" x2="400" y2="64" transform="rotate(75 400 400)" />
+      <line x1="400" y1="48" x2="400" y2="64" transform="rotate(90 400 400)" />
+      <line x1="400" y1="48" x2="400" y2="64" transform="rotate(105 400 400)" />
+      <line x1="400" y1="48" x2="400" y2="64" transform="rotate(120 400 400)" />
+      <line x1="400" y1="48" x2="400" y2="64" transform="rotate(135 400 400)" />
+      <line x1="400" y1="48" x2="400" y2="64" transform="rotate(150 400 400)" />
+      <line x1="400" y1="48" x2="400" y2="64" transform="rotate(165 400 400)" />
+      <line x1="400" y1="48" x2="400" y2="64" transform="rotate(180 400 400)" />
+      <line x1="400" y1="48" x2="400" y2="64" transform="rotate(195 400 400)" />
+      <line x1="400" y1="48" x2="400" y2="64" transform="rotate(210 400 400)" />
+      <line x1="400" y1="48" x2="400" y2="64" transform="rotate(225 400 400)" />
+      <line x1="400" y1="48" x2="400" y2="64" transform="rotate(240 400 400)" />
+      <line x1="400" y1="48" x2="400" y2="64" transform="rotate(255 400 400)" />
+      <line x1="400" y1="48" x2="400" y2="64" transform="rotate(270 400 400)" />
+      <line x1="400" y1="48" x2="400" y2="64" transform="rotate(285 400 400)" />
+      <line x1="400" y1="48" x2="400" y2="64" transform="rotate(300 400 400)" />
+      <line x1="400" y1="48" x2="400" y2="64" transform="rotate(315 400 400)" />
+      <line x1="400" y1="48" x2="400" y2="64" transform="rotate(330 400 400)" />
+      <line x1="400" y1="48" x2="400" y2="64" transform="rotate(345 400 400)" />
+    </g>
+    <circle cx="400" cy="400" r="292" stroke-width="2.4" opacity=".9" />
+    <g stroke-width="2.2" opacity=".9">
+      <line x1="400" y1="112" x2="400" y2="322" transform="rotate(0 400 400)" />
+      <line x1="400" y1="112" x2="400" y2="322" transform="rotate(30 400 400)" />
+      <line x1="400" y1="112" x2="400" y2="322" transform="rotate(60 400 400)" />
+      <line x1="400" y1="112" x2="400" y2="322" transform="rotate(90 400 400)" />
+      <line x1="400" y1="112" x2="400" y2="322" transform="rotate(120 400 400)" />
+      <line x1="400" y1="112" x2="400" y2="322" transform="rotate(150 400 400)" />
+      <line x1="400" y1="112" x2="400" y2="322" transform="rotate(180 400 400)" />
+      <line x1="400" y1="112" x2="400" y2="322" transform="rotate(210 400 400)" />
+      <line x1="400" y1="112" x2="400" y2="322" transform="rotate(240 400 400)" />
+      <line x1="400" y1="112" x2="400" y2="322" transform="rotate(270 400 400)" />
+      <line x1="400" y1="112" x2="400" y2="322" transform="rotate(300 400 400)" />
+      <line x1="400" y1="112" x2="400" y2="322" transform="rotate(330 400 400)" />
+    </g>
+    <circle cx="400" cy="400" r="70" stroke-width="2" opacity=".8" />
+    <circle cx="400" cy="400" r="48" stroke-width="1.6" opacity=".6" />
+    <circle cx="400" cy="400" r="26" stroke-width="1.8" opacity=".8" />
+    <g stroke-width="1.8" opacity=".55">
+      <line x1="400" y1="336" x2="400" y2="372" transform="rotate(0 400 400)" />
+      <line x1="400" y1="336" x2="400" y2="372" transform="rotate(45 400 400)" />
+      <line x1="400" y1="336" x2="400" y2="372" transform="rotate(90 400 400)" />
+      <line x1="400" y1="336" x2="400" y2="372" transform="rotate(135 400 400)" />
+      <line x1="400" y1="336" x2="400" y2="372" transform="rotate(180 400 400)" />
+      <line x1="400" y1="336" x2="400" y2="372" transform="rotate(225 400 400)" />
+      <line x1="400" y1="336" x2="400" y2="372" transform="rotate(270 400 400)" />
+      <line x1="400" y1="336" x2="400" y2="372" transform="rotate(315 400 400)" />
+    </g>
+  </g>
+  <g>
+    <circle cx="714.00" cy="400.00" r="3.6" fill="#A23A1A" stroke="none" />
+    <circle cx="400.00" cy="714.00" r="3.6" fill="#A23A1A" stroke="none" />
+    <circle cx="86.00" cy="400.00" r="3.6" fill="#A23A1A" stroke="none" />
+    <circle cx="400.00" cy="86.00" r="3.6" fill="#A23A1A" stroke="none" />
+    <circle cx="400" cy="400" r="6.5" fill="#A23A1A" stroke="none" />
+  </g>
+</svg>

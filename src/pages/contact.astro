@@ -1,0 +1,38 @@
+---
+import Base from "../layouts/Base.astro";
+import BriefBuilder from "../components/BriefBuilder.astro";
+import WaveDivider from "../components/WaveDivider.astro";
+---
+
+<Base
+  title="Set a sankalp — Sarthi Technology"
+  description="Tell us what you're building and where you want to go. A short intention is enough; we'll reply by email."
+>
+  <section class="page-hero" data-scroll-label="Sankalp">
+    <div class="wrap">
+      <div class="page-hero__meta">
+        <p class="mono eyebrow">The sankalp / 01</p>
+        <span class="mono">A real person reads this</span>
+      </div>
+      <h1>Set your <em>sankalp.</em></h1>
+      <div class="page-hero__bottom">
+        <p class="lede">
+          A sankalp is an intention. Tell us what you're building and where you want to go. We will read it and reply by email — no discovery-call maze, no newsletter, no sales sequence.
+        </p>
+        <p class="page-hero__aside">
+          Email · Phone · WhatsApp<br />
+          <span>Nothing sends automatically</span><br />
+          Your intention stays in your browser
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <WaveDivider />
+
+  <section class="section" id="brief" data-scroll-label="Your brief">
+    <div class="wrap">
+      <BriefBuilder />
+    </div>
+  </section>
+</Base>

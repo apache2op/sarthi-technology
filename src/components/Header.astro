@@ -1,0 +1,87 @@
+---
+import { site } from "../data/site";
+
+const path = Astro.url.pathname.replace(/\/+$/, "") || "/";
+const isActive = (href: string) => href === path || (href !== "/" && path.startsWith(href));
+
+const nav = [
+  { href: "/services", label: "Services" },
+  { href: "/studio", label: "Studio" },
+  { href: "/contact", label: "Contact" },
+];
+
+const menuItems = [
+  { href: "/", label: "Home", desc: "Back to the beginning.", number: "00" },
+  { href: "/services", label: "Services", desc: "Build, harden, run, care.", number: "01" },
+  { href: "/studio", label: "Studio", desc: "The name, the practice, the evidence.", number: "02" },
+  { href: "/contact", label: "Contact", desc: "Set your sankalp.", number: "03" },
+];
+---
+
+<header class="site-header" data-header>
+  <div class="wrap header-inner">
+    <a class="brand" href="/">
+      <img
+        class="brand__mark"
+        src="/brand/sarthi-symbol-wide-bronze-144.webp"
+        alt=""
+        width="62"
+        height="40"
+        decoding="async"
+      />
+      <span class="brand__name">Sarthi</span>
+      <span class="brand__sub">Technology</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Primary">
+      {nav.map((item) => (
+        <a
+          class="site-nav__link"
+          href={item.href}
+          aria-current={isActive(item.href) ? "page" : undefined}
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <a class="btn btn--small header-cta" href="/contact#brief">
+      Set a sankalp <span class="arrow" aria-hidden="true">→</span>
+    </a>
+
+    <details class="menu" data-menu>
+      <summary class="menu__toggle" aria-label="Menu">
+        <span class="menu__closed">Menu</span>
+        <span class="menu__open">Close</span>
+        <span class="menu__icon" aria-hidden="true"><span></span><span></span></span>
+      </summary>
+      <div class="menu__panel">
+        <span class="menu__mandala" aria-hidden="true"></span>
+        <nav class="menu__nav" aria-label="Mobile">
+          {menuItems.map((item) => (
+            <a
+              class="menu__link"
+              href={item.href}
+              aria-current={isActive(item.href) ? "page" : undefined}
+            >
+              <span class="mono">{item.number}</span>
+              <span>
+                <span class="menu__name">{item.label}</span>
+                <span class="menu__desc">{item.desc}</span>
+              </span>
+            </a>
+          ))}
+        </nav>
+        <div class="menu__foot">
+          <div class="menu__contact">
+            <span class="mono">Talk to a person</span>
+            <a href={`mailto:${site.email}`}>{site.email}</a>
+            <a href={site.phoneHref}>{site.phoneDisplay}</a>
+            <a href={site.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp <span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="mono menu__note">Independent software studio · India<br />No trackers. No cookies.</p>
+        </div>
+      </div>
+    </details>
+  </div>
+</header>

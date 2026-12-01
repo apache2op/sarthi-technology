@@ -1,0 +1,85 @@
+---
+import Base from "../layouts/Base.astro";
+import { site } from "../data/site";
+---
+
+<Base
+  title="Privacy — Sarthi Technology"
+  description="No analytics, no cookies, no third-party scripts. What we collect and why."
+>
+  <section class="page-hero" data-scroll-label="Privacy">
+    <div class="wrap">
+      <div class="page-hero__meta">
+        <p class="mono eyebrow">Privacy / The short version</p>
+        <span class="mono">Last updated 1 December 2026</span>
+      </div>
+      <h1>No trackers. <em>No surprises.</em></h1>
+      <div class="page-hero__bottom">
+        <p class="lede">
+          This site sets no cookies, runs no analytics, and loads no third-party scripts. The only information we receive is what you choose to send us.
+        </p>
+        <p class="page-hero__aside">
+          No cookie banner<br />
+          <span>Because there are no cookies</span><br />
+          No newsletter
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--flush" data-scroll-label="Privacy">
+    <div class="wrap">
+      <div class="prose">
+        <h2>Who we are</h2>
+        <p>
+          Sarthi Technology is an independent software studio based in India. You can reach us at
+          <a href={`mailto:${site.email}`}>{site.email}</a> or <a href={site.phoneHref}>{site.phoneDisplay}</a>.
+        </p>
+
+        <h2>What this site does</h2>
+        <p>
+          This site is a static website. It does not set cookies, run analytics, or load third-party scripts. Fonts are self-hosted. There are no advertising pixels, session recordings, or tracking libraries.
+        </p>
+        <p>
+          Links to YouTube, Google Play, and WhatsApp take you to those services. Once you leave this site, their privacy policies apply. We do not control those services.
+        </p>
+
+        <h2>What we collect</h2>
+        <p>
+          The contact form does not post to a server. It prepares a brief in your browser and hands it to your email app or WhatsApp, if you choose to send it. Nothing is sent automatically, and the brief is not stored on this site.
+        </p>
+        <p>
+          If you email, call, or message us, we receive the details you choose to share — typically your name, email address, phone number, and a description of your project. We use them to reply and, if we work together, to scope and deliver the work.
+        </p>
+
+        <h2>How long we keep it</h2>
+        <p>
+          We keep correspondence for as long as needed to reply and maintain a record of the engagement. If you would like us to delete a message or a brief, email us and we will do so unless we are required to keep it by law.
+        </p>
+
+        <h2>Hosting logs</h2>
+        <p>
+          Our hosting provider may keep standard server logs — such as IP address, browser type, and request time — for security and reliability. We do not use those logs for analytics or advertising.
+        </p>
+
+        <h2>Your choices</h2>
+        <ul>
+          <li>You can ask us what we hold about you.</li>
+          <li>You can ask us to correct or delete it.</li>
+          <li>You can choose not to use the form and contact us directly by email or phone.</li>
+          <li>Please do not send passwords, OTPs, or sensitive personal data through the brief.</li>
+        </ul>
+
+        <h2>Changes</h2>
+        <p>
+          If this policy changes, the new version will be published here with a new date. The short version will stay the same: no trackers, no cookies, no surprises.
+        </p>
+
+        <h2>Contact</h2>
+        <p>
+          Questions about privacy: <a href={`mailto:${site.email}`}>{site.email}</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>

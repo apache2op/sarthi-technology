@@ -1,0 +1,556 @@
+---
+import Base from "../layouts/Base.astro";
+import { getEnabledModules } from "../modules/registry";
+import StageIcon from "../components/StageIcon.astro";
+import WaveDivider from "../components/WaveDivider.astro";
+
+const modules = getEnabledModules();
+---
+
+<Base
+  title="Design system — Sarthi Technology"
+  description="The colour, type, mark and motion system behind Sarthi Technology."
+  noindex
+>
+  <section class="page-hero" data-scroll-label="Design system">
+    <div class="wrap">
+      <div class="page-hero__meta">
+        <p class="mono eyebrow">The system / 001</p>
+        <span class="mono">A small design manual</span>
+      </div>
+      <h1>The <em>system.</em></h1>
+      <div class="page-hero__bottom">
+        <p class="lede">
+          Cream, ink, turmeric gold, saffron, forest and night. A manuscript-inspired system for a software studio that stays for the whole road.
+        </p>
+        <p class="page-hero__aside">
+          Cormorant Garamond / Barlow<br />
+          <span>Space Grotesk / Noto Serif Devanagari</span><br />
+          Tokens are in /design-tokens.json
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <WaveDivider />
+
+  <section class="section" data-scroll-label="Design system">
+    <div class="wrap ds">
+      <div class="ds__head">
+        <p class="mono">01 / The mark</p>
+        <h2>One chariot. Three scales.</h2>
+        <p class="lede">Use the full mark where there is room. Use the symbol in the header, favicon and medallions. The Ratha Chakra behind the hero is a separate line-art layer, not a logo variant. Never redraw the horse or the wheel by hand.</p>
+      </div>
+
+      <div class="ds-marks">
+        <figure class="ds-mark ds-mark--dark">
+          <img src="/brand/sarthi-logo-gold-320.webp" alt="Sarthi full gold logo" width="300" height="300" />
+          <figcaption class="mono">Full mark / on night</figcaption>
+        </figure>
+        <figure class="ds-mark ds-mark--cream">
+          <img src="/brand/sarthi-symbol-wide-bronze-144.webp" alt="Sarthi chariot symbol in bronze" width="360" height="234" />
+          <figcaption class="mono">Header lockup / bronze on cream</figcaption>
+        </figure>
+        <figure class="ds-mark ds-mark--cream">
+          <img src="/brand/favicon-192.png" alt="Sarthi medallion favicon" width="180" height="180" />
+          <figcaption class="mono">Medallion / favicon and social</figcaption>
+        </figure>
+      </div>
+
+      <p class="ds-chakra-note">
+        <span class="mono">Hero line art</span>
+        <a href="/brand/ratha-chakra.svg">Ratha Chakra SVG</a>
+        <span>40s slow spin · scroll fade · reduced-motion static</span>
+      </p>
+
+      <div class="ds__head mt-4">
+        <p class="mono">02 / Colour</p>
+        <h2>The pigment shelf.</h2>
+        <p class="lede">Gold is for rules, marks and large display accents. Small text uses ink, ochre or dark gold. Never place turmeric gold body copy on cream.</p>
+      </div>
+      <div class="ds-swatches">
+        {[
+          ["Paper", "#F5E0C5", "The page"],
+          ["Paper 2", "#EAD5B5", "Panels and fields"],
+          ["Ink", "#3A1D2C", "Body and headings"],
+          ["Ink 2", "#5A3A2A", "Secondary copy"],
+          ["Ink 3", "#6B4A34", "Labels"],
+          ["Gold", "#C89E32", "Rules and marks"],
+          ["Ochre", "#A23A1A", "Small accents and italics"],
+          ["Saffron", "#C47837", "Warm highlight"],
+          ["Forest", "#2C4A3B", "The standard"],
+          ["Night", "#15100B", "The yatra and footer"],
+        ].map(([name, hex, use]) => (
+          <div class="ds-swatch">
+            <span class="ds-swatch__chip" style={`background:${hex}`}></span>
+            <span class="ds-swatch__name">{name}</span>
+            <span class="mono ds-swatch__hex">{hex}</span>
+            <span class="ds-swatch__use">{use}</span>
+          </div>
+        ))}
+      </div>
+
+      <div class="ds__head mt-4">
+        <p class="mono">03 / Type</p>
+        <h2>Four voices.</h2>
+        <p class="lede">Cormorant carries the story. Barlow carries the explanation. Space Grotesk carries the labels. Noto Serif Devanagari carries the name.</p>
+      </div>
+      <div class="ds-type">
+        <div class="ds-type__sample">
+          <span class="mono">Cormorant Garamond / display</span>
+          <p class="ds-type__display">Every journey needs a sarthi.</p>
+        </div>
+        <div class="ds-type__sample">
+          <span class="mono">Barlow / body</span>
+          <p class="ds-type__body">A sarthi knows the road, holds the reins, and stays until the destination. We build, harden, run, and care for the software your business depends on.</p>
+        </div>
+        <div class="ds-type__sample">
+          <span class="mono">Space Grotesk / label</span>
+          <p class="ds-type__label">Build / Harden / Run / Care · Sheet 04 · Fig. 02</p>
+        </div>
+        <div class="ds-type__sample">
+          <span class="mono">Noto Serif Devanagari / accent</span>
+          <p class="ds-type__deva" lang="sa">सारथी</p>
+        </div>
+      </div>
+
+      <div class="ds__head mt-4">
+        <p class="mono">04 / Parts</p>
+        <h2>Buttons, seals and signals.</h2>
+      </div>
+      <div class="ds-components">
+        <div class="ds-component">
+          <span class="mono">Primary</span>
+          <a class="btn btn--solid" href="/contact#brief">Set a sankalp <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+        <div class="ds-component">
+          <span class="mono">Secondary</span>
+          <a class="btn btn--ghost" href="/services">Read the path</a>
+        </div>
+        <div class="ds-component">
+          <span class="mono">Seal</span>
+          <span class="stamp">Draft</span>
+        </div>
+        <div class="ds-component ds-component--icons">
+          <span class="mono">Stage marks</span>
+          <span class="ds-icons">
+            <StageIcon name="wheel" size={30} />
+            <StageIcon name="bow" size={30} />
+            <StageIcon name="conch" size={30} />
+            <StageIcon name="lotus" size={30} />
+          </span>
+        </div>
+      </div>
+
+      <div class="ds__head mt-4">
+        <p class="mono">05 / Motion</p>
+        <h2>Quiet by default.</h2>
+        <p class="lede">Slow ambient motion for the sacred geometry; short, gentle feedback for everything you touch. The native scrollbar is replaced by a gold progress rail that names the current section while you move. No scroll hijacking. No mandatory intro. Every long loop has a visible pause control, and every effect has a reduced-motion state.</p>
+      </div>
+
+      <div class="ds-motion" role="list">
+        <div role="listitem"><span class="mono">Hero entrance</span><strong>620ms · stagger 80ms</strong><span>transform rise · ease-soft · reduced: none</span></div>
+        <div role="listitem"><span class="mono">Ratha Chakra</span><strong>40s · linear · loop</strong><span>line-art rotation · Pause motion · reduced: static</span></div>
+        <div role="listitem"><span class="mono">Mandala</span><strong>140s · linear · loop</strong><span>rotation · Pause motion control · reduced: static</span></div>
+        <div role="listitem"><span class="mono">Motes</span><strong>18–28s · linear · loop</strong><span>14 particles · Pause motion · reduced: hidden</span></div>
+        <div role="listitem"><span class="mono">Hero depth</span><strong>500–700ms · ease-soft</strong><span>±7px pointer parallax · scroll fade · reduced: off</span></div>
+        <div role="listitem"><span class="mono">Wave divider</span><strong>900ms · ease-soft</strong><span>IntersectionObserver draw · reduced: static</span></div>
+        <div role="listitem"><span class="mono">Cursor follower</span><strong>220ms · ease-soft</strong><span>16px → 28px · text fields: system I-beam · reduced: off</span></div>
+        <div role="listitem"><span class="mono">Footer nav</span><strong>160ms · ease-soft</strong><span>cream to gold · reduced: instant</span></div>
+        <div role="listitem"><span class="mono">Scroll rail</span><strong>220ms label fade</strong><span>gold progress + section name · reduced: instant</span></div>
+        <div role="listitem"><span class="mono">Page transition</span><strong>160ms out / 220ms in</strong><span>view transition · reduced: disabled</span></div>
+      </div>
+
+      <div class="ds__head mt-4">
+        <p class="mono">06 / Cursor</p>
+        <h2>A dot, a ring, a return to the I-beam.</h2>
+        <p class="lede">The gold dot is the click point. The ring is a follower, never a replacement. Text fields, touch devices and reduced-motion users get the native cursor.</p>
+      </div>
+      <div class="ds-cursors">
+        <div class="ds-cursor"><span class="ds-cursor__dot"></span><span class="mono">Idle / 8px dot</span><span>Dark ring + gold centre for 3:1 contrast on cream and night.</span></div>
+        <div class="ds-cursor"><span class="ds-cursor__dot ds-cursor__dot--hover"><i></i></span><span class="mono">Hover / 28px ring</span><span>The ring expands from 16px to 28px over links, buttons and summaries.</span></div>
+        <div class="ds-cursor"><span class="ds-cursor__ibeam">I</span><span class="mono">Text / system I-beam</span><span>Inputs, textareas and selects always use the native caret.</span></div>
+      </div>
+
+      <div class="ds__head mt-4">
+        <p class="mono">07 / Modules</p>
+        <h2>Content behind a boundary.</h2>
+        <p class="lede">The page asks a use case for hero content; the use case asks an infrastructure adapter. The JSON file can become a CMS, a database or an HTTP call without touching the page.</p>
+      </div>
+      <ul class="ds-modules">
+        {modules.map((module) => (
+          <li>
+            <span class="mono">{module.name} / {module.version}</span>
+            <p>{module.description}</p>
+            <span class="mono">{module.path} · provides {module.provides.join(", ")}</span>
+          </li>
+        ))}
+      </ul>
+
+      <div class="ds-note">
+        <p class="mono">Figma handoff</p>
+        <p>
+          This page and the live site are the prototype. The design tokens are in
+          <a href="/design-tokens.json">/design-tokens.json</a>
+          and a Tokens Studio import is at <a href="/design-tokens.figma.json">/design-tokens.figma.json</a>;
+          the full mark is at <a href="/brand/sarthi-logo-gold.png">/brand/sarthi-logo-gold.png</a>,
+          and the hero wheel is at <a href="/brand/ratha-chakra.svg">/brand/ratha-chakra.svg</a>.
+          A native .fig is not exported from this local environment.
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .ds__head {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 12px clamp(24px, 4vw, 60px);
+    align-items: start;
+    max-width: 900px;
+    margin-bottom: 30px;
+  }
+
+  .ds__head h2 {
+    grid-column: 2;
+    font-size: clamp(2.2rem, 4vw, 3.8rem);
+  }
+
+  .ds__head .lede {
+    grid-column: 2;
+    margin-top: 4px;
+  }
+
+  .ds__head > .mono {
+    padding-top: 8px;
+    color: var(--ochre);
+  }
+
+  .ds-marks {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 0.8fr;
+    gap: 14px;
+  }
+
+  .ds-mark {
+    display: grid;
+    align-content: space-between;
+    gap: 16px;
+    min-height: 270px;
+    padding: 18px;
+    border: 1px solid var(--gold);
+  }
+
+  .ds-mark--dark {
+    background: var(--night);
+  }
+
+  .ds-mark--cream {
+    background: var(--paper-2);
+  }
+
+  .ds-mark img {
+    display: block;
+    width: 100%;
+    max-height: 210px;
+    object-fit: contain;
+    margin: auto;
+  }
+
+  .ds-mark figcaption {
+    color: var(--ink-3);
+  }
+
+  .ds-mark--dark figcaption {
+    color: var(--gold-light);
+  }
+
+  .ds-chakra-note {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    margin-top: 20px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    color: var(--ink-3);
+    font-size: 0.9rem;
+  }
+
+  .ds-chakra-note a {
+    color: var(--ochre);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .ds-swatches {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+
+  .ds-swatch {
+    display: grid;
+    gap: 4px;
+    padding: 10px;
+    background: var(--paper);
+  }
+
+  .ds-swatch__chip {
+    display: block;
+    height: 68px;
+    border: 1px solid var(--line);
+    margin-bottom: 8px;
+  }
+
+  .ds-swatch__name {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    line-height: 1;
+  }
+
+  .ds-swatch__hex {
+    font-size: 0.55rem;
+    color: var(--gold-dark);
+  }
+
+  .ds-swatch__use {
+    font-size: 0.75rem;
+    color: var(--ink-3);
+  }
+
+  .ds-type {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-top: 1px solid var(--gold);
+  }
+
+  .ds-type__sample {
+    padding: 20px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .ds-type__sample:nth-child(odd) {
+    padding-right: 30px;
+  }
+
+  .ds-type__sample:nth-child(even) {
+    padding-left: 30px;
+    border-left: 1px solid var(--line);
+  }
+
+  .ds-type__display {
+    margin-top: 12px;
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 4vw, 3.6rem);
+    line-height: 0.92;
+    letter-spacing: -0.03em;
+  }
+
+  .ds-type__body {
+    margin-top: 12px;
+    max-width: 42ch;
+  }
+
+  .ds-type__label {
+    margin-top: 12px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ochre);
+  }
+
+  .ds-type__deva {
+    margin-top: 10px;
+    font-family: var(--font-deva);
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    line-height: 1;
+    color: var(--gold-dark);
+  }
+
+  .ds-components {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    border-top: 1px solid var(--gold);
+    padding-top: 18px;
+  }
+
+  .ds-component {
+    display: grid;
+    align-content: start;
+    justify-items: start;
+    gap: 12px;
+  }
+
+  .ds-icons {
+    display: flex;
+    gap: 14px;
+    color: var(--gold-dark);
+  }
+
+  .ds-motion {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-top: 1px solid var(--gold);
+  }
+
+  .ds-motion > div {
+    display: grid;
+    gap: 4px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .ds-motion > div:nth-child(odd) {
+    padding-right: 24px;
+  }
+
+  .ds-motion > div:nth-child(even) {
+    padding-left: 24px;
+    border-left: 1px solid var(--line);
+  }
+
+  .ds-motion strong {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 500;
+    line-height: 1;
+  }
+
+  .ds-motion span:last-child {
+    font-size: 0.82rem;
+    color: var(--ink-3);
+  }
+
+  .ds-cursors {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+
+  .ds-cursor {
+    display: grid;
+    align-content: start;
+    justify-items: start;
+    gap: 10px;
+    padding: 18px;
+    border: 1px solid var(--gold);
+    background: var(--paper-2);
+  }
+
+  .ds-cursor span:last-child {
+    font-size: 0.82rem;
+    color: var(--ink-3);
+  }
+
+  .ds-cursor__dot {
+    display: block;
+    width: 8px;
+    height: 8px;
+    margin: 8px 0 4px 8px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 0 2px var(--ink), 0 0 0 8px rgba(200, 158, 50, 0.16);
+  }
+
+  .ds-cursor__dot--hover {
+    position: relative;
+    margin: 12px 0 8px 12px;
+    box-shadow: 0 0 0 2px var(--ink);
+  }
+
+  .ds-cursor__dot--hover i {
+    position: absolute;
+    inset: -8px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    transform: scale(2.1);
+  }
+
+  .ds-cursor__ibeam {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 32px;
+    margin: 2px 0;
+    color: var(--ink);
+    font-family: Georgia, serif;
+    font-size: 1.4rem;
+  }
+
+  .ds-modules {
+    border-top: 1px solid var(--gold);
+  }
+
+  .ds-modules li {
+    display: grid;
+    gap: 4px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .ds-modules p {
+    max-width: 62ch;
+    color: var(--ink-2);
+  }
+
+  .ds-note {
+    margin-top: 54px;
+    border: 1px solid var(--gold);
+    padding: 20px;
+    background: var(--paper-2);
+  }
+
+  .ds-note p + p {
+    margin-top: 8px;
+  }
+
+  .ds-note a {
+    color: var(--ochre);
+  }
+
+  @media (max-width: 900px) {
+    .ds__head {
+      grid-template-columns: 1fr;
+    }
+    .ds__head h2,
+    .ds__head .lede {
+      grid-column: 1;
+    }
+    .ds-marks {
+      grid-template-columns: 1fr;
+    }
+    .ds-swatches {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .ds-type {
+      grid-template-columns: 1fr;
+    }
+    .ds-type__sample:nth-child(odd),
+    .ds-type__sample:nth-child(even) {
+      padding-left: 0;
+      padding-right: 0;
+      border-left: 0;
+    }
+    .ds-components {
+      grid-template-columns: 1fr 1fr;
+    }
+    .ds-motion {
+      grid-template-columns: 1fr;
+    }
+    .ds-motion > div:nth-child(odd),
+    .ds-motion > div:nth-child(even) {
+      padding-left: 0;
+      padding-right: 0;
+      border-left: 0;
+    }
+    .ds-cursors {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

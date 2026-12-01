@@ -1,0 +1,62 @@
+{
+  "global": {
+    "color": {
+      "paper": { "value": "#F5E0C5", "type": "color" },
+      "paper-2": { "value": "#EAD5B5", "type": "color" },
+      "paper-3": { "value": "#D3C7B3", "type": "color" },
+      "ink": { "value": "#3A1D2C", "type": "color" },
+      "ink-2": { "value": "#5A3A2A", "type": "color" },
+      "ink-3": { "value": "#6B4A34", "type": "color" },
+      "gold": { "value": "#C89E32", "type": "color" },
+      "gold-light": { "value": "#E3C36A", "type": "color" },
+      "gold-dark": { "value": "#8A5A00", "type": "color" },
+      "saffron": { "value": "#C47837", "type": "color" },
+      "ochre": { "value": "#A23A1A", "type": "color" },
+      "forest": { "value": "#2C4A3B", "type": "color" },
+      "forest-deep": { "value": "#1F352B", "type": "color" },
+      "night": { "value": "#15100B", "type": "color" },
+      "cream": { "value": "#F5E0C5", "type": "color" },
+      "cream-2": { "value": "#D8C3A5", "type": "color" }
+    },
+    "fontFamilies": {
+      "display": { "value": "Cormorant Garamond", "type": "fontFamilies" },
+      "body": { "value": "Barlow", "type": "fontFamilies" },
+      "label": { "value": "Space Grotesk", "type": "fontFamilies" },
+      "devanagari": { "value": "Noto Serif Devanagari", "type": "fontFamilies" }
+    },
+    "fontWeights": {
+      "display": { "value": "500", "type": "fontWeights" },
+      "display-strong": { "value": "600", "type": "fontWeights" },
+      "body": { "value": "400", "type": "fontWeights" },
+      "body-strong": { "value": "600", "type": "fontWeights" },
+      "label": { "value": "500", "type": "fontWeights" }
+    },
+    "fontSizes": {
+      "display": { "value": "96", "type": "fontSizes" },
+      "h2": { "value": "62", "type": "fontSizes" },
+      "h3": { "value": "32", "type": "fontSizes" },
+      "body": { "value": "17", "type": "fontSizes" },
+      "small": { "value": "14", "type": "fontSizes" },
+      "label": { "value": "11", "type": "fontSizes" }
+    },
+    "spacing": {
+      "gutter": { "value": "64", "type": "spacing" },
+      "section": { "value": "140", "type": "spacing" },
+      "md": { "value": "24", "type": "spacing" },
+      "sm": { "value": "12", "type": "spacing" }
+    },
+    "borderRadius": {
+      "none": { "value": "0", "type": "borderRadius" }
+    },
+    "motion": {
+      "ease-soft": { "value": [0.25, 0.1, 0.25, 1], "type": "cubicBezier" },
+      "duration-fast": { "value": "220ms", "type": "duration" },
+      "duration-entrance": { "value": "620ms", "type": "duration" },
+      "duration-wave": { "value": "900ms", "type": "duration" },
+      "duration-mandala": { "value": "140s", "type": "duration" },
+      "duration-chakra": { "value": "40s", "type": "duration" },
+      "duration-footer-nav": { "value": "160ms", "type": "duration" },
+      "duration-scroll-label": { "value": "220ms", "type": "duration" }
+    }
+  }
+}
