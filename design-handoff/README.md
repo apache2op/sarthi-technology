@@ -32,3 +32,7 @@ The hero uses the company symbol inside the wheel hub with “Sarthi · The guid
 ## Figma note
 
 A native `.fig` file cannot be exported from this local environment. The coded prototype, these frames, the design-system page and the token files are the handoff. To create a `.fig`, import the frames and tokens into Figma or provide a Figma target/plugin environment.
+
+## Mobile review
+
+`mobile-audit/index.html` is the review board for the pending mobile pass: safe areas, 44px targets, 16px controls, stacked stage cards and touch-motion changes. It includes before/after frames at 430×932, 412×915 and 375×667, a 200% text pass, simulated notch insets, and a short screen recording. Nothing in that folder has been deployed.

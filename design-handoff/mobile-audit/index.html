@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sarthi — mobile review board</title>
+    <style>
+      :root {
+        --paper: #f5e0c5;
+        --paper-2: #fff8ee;
+        --ink: #3a1d2c;
+        --ink-2: #6b4a34;
+        --gold: #c89e32;
+        --gold-dark: #8a6614;
+        --line: rgba(58, 29, 44, 0.18);
+        --forest: #173b2d;
+        --mono: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+        --serif: Georgia, "Times New Roman", serif;
+        --sans: "Segoe UI", system-ui, sans-serif;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        background:
+          radial-gradient(circle at 12% 0%, rgba(200, 158, 50, 0.13), transparent 28rem),
+          var(--paper);
+        color: var(--ink);
+        font-family: var(--sans);
+        line-height: 1.55;
+      }
+
+      a { color: var(--ink); text-decoration-color: var(--gold); }
+      a:hover { color: var(--gold-dark); }
+
+      .review-bar {
+        background: var(--forest);
+        color: var(--paper);
+        font: 600 0.72rem/1.5 var(--mono);
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .review-bar .wrap {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 24px;
+        align-items: center;
+        justify-content: space-between;
+        padding-block: 10px;
+      }
+
+      .review-bar strong { color: #e3c36a; }
+
+      .wrap {
+        width: min(1160px, 100% - 40px);
+        margin-inline: auto;
+      }
+
+      header.hero {
+        padding: clamp(36px, 7vw, 76px) 0 28px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .kicker {
+        margin: 0 0 14px;
+        color: var(--gold-dark);
+        font: 600 0.72rem/1.4 var(--mono);
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+
+      h1, h2, h3 {
+        font-family: var(--serif);
+        font-weight: 400;
+        letter-spacing: -0.025em;
+        line-height: 1.03;
+      }
+
+      h1 {
+        max-width: 900px;
+        margin: 0;
+        font-size: clamp(2.6rem, 7vw, 5.6rem);
+      }
+
+      h1 em { color: #a74422; }
+
+      .lede {
+        max-width: 760px;
+        margin: 22px 0 0;
+        color: var(--ink-2);
+        font-size: clamp(1rem, 2vw, 1.2rem);
+      }
+
+      .lede strong { color: var(--ink); }
+
+      nav.jump {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 24px;
+      }
+
+      nav.jump a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 40px;
+        padding: 6px 12px;
+        border: 1px solid var(--line);
+        background: var(--paper-2);
+        font: 600 0.7rem/1 var(--mono);
+        letter-spacing: 0.1em;
+        text-decoration: none;
+        text-transform: uppercase;
+      }
+
+      nav.jump a:hover { border-color: var(--gold-dark); }
+
+      section { padding: clamp(36px, 6vw, 64px) 0 0; }
+
+      .section-head {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+        gap: 20px 48px;
+        align-items: end;
+        margin-bottom: 24px;
+      }
+
+      h2 { margin: 0; font-size: clamp(2rem, 4vw, 3rem); }
+      h3 { margin: 0 0 8px; font-size: 1.45rem; }
+
+      .section-head p {
+        margin: 0;
+        color: var(--ink-2);
+        font-size: 0.98rem;
+      }
+
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: 12px;
+      }
+
+      .card {
+        padding: 18px 18px 20px;
+        border: 1px solid var(--line);
+        background: rgba(255, 248, 238, 0.72);
+      }
+
+      .card .num {
+        display: block;
+        margin-bottom: 12px;
+        color: var(--gold-dark);
+        font: 600 0.68rem/1 var(--mono);
+        letter-spacing: 0.14em;
+      }
+
+      .card p { margin: 0; color: var(--ink-2); font-size: 0.92rem; }
+
+      .figures {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 16px;
+      }
+
+      figure {
+        margin: 0;
+        border: 1px solid var(--line);
+        background: var(--paper-2);
+        overflow: hidden;
+      }
+
+      figure a { display: block; }
+      figure img { display: block; width: 100%; height: auto; }
+
+      figcaption {
+        padding: 11px 14px 13px;
+        border-top: 1px solid var(--line);
+        color: var(--ink-2);
+        font: 500 0.76rem/1.45 var(--mono);
+      }
+
+      .figures--wide { grid-template-columns: 1fr; }
+
+      .note {
+        margin: 16px 0 0;
+        padding: 14px 16px;
+        border-left: 3px solid var(--gold);
+        background: rgba(255, 248, 238, 0.7);
+        color: var(--ink-2);
+        font-size: 0.9rem;
+      }
+
+      .split {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 16px;
+        align-items: start;
+      }
+
+      .panel {
+        padding: 18px;
+        border: 1px solid var(--line);
+        background: var(--paper-2);
+      }
+
+      video, .gif {
+        display: block;
+        width: 100%;
+        margin-inline: auto;
+        border: 1px solid var(--line);
+        background: #111;
+      }
+
+      video { max-width: 430px; }
+      .gif { max-width: 320px; }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.88rem;
+      }
+
+      th, td {
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--line);
+        text-align: left;
+        vertical-align: top;
+      }
+
+      th {
+        color: var(--gold-dark);
+        font: 600 0.66rem/1.4 var(--mono);
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      td:first-child { width: 34%; color: var(--ink-2); }
+      td strong { color: var(--ink); }
+
+      .ok {
+        display: inline-block;
+        padding: 2px 7px;
+        border: 1px solid rgba(23, 59, 45, 0.35);
+        background: rgba(23, 59, 45, 0.08);
+        color: var(--forest);
+        font: 600 0.68rem/1.3 var(--mono);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      ul.checks {
+        margin: 0;
+        padding-left: 1.1em;
+        color: var(--ink-2);
+      }
+
+      ul.checks li { margin: 0.45em 0; }
+
+      footer.review-footer {
+        margin-top: clamp(48px, 8vw, 90px);
+        padding: 28px 0 56px;
+        border-top: 1px solid var(--line);
+        color: var(--ink-2);
+        font-size: 0.82rem;
+      }
+
+      footer.review-footer strong { color: var(--ink); }
+
+      @media (max-width: 720px) {
+        .section-head { grid-template-columns: 1fr; gap: 8px; }
+        .figures { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="review-bar">
+      <div class="wrap">
+        <span><strong>Review only</strong> · local build · not pushed</span>
+        <span>2 December 2026</span>
+      </div>
+    </div>
+
+    <header class="hero">
+      <div class="wrap">
+        <p class="kicker">Sarthi Technology / mobile handoff / 01</p>
+        <h1>The long road, <em>held in one hand.</em></h1>
+        <p class="lede">
+          A mobile pass for notched and compact phones: safe areas, sticky navigation,
+          comfortable thumbs, 16px controls, quieter motion and a form that stays readable
+          at 200% text. Every “after” frame is the local production build. <strong>Nothing here
+          is live yet.</strong>
+        </p>
+        <nav class="jump" aria-label="Review sections">
+          <a href="#fixes">The fixes</a>
+          <a href="#home">Home</a>
+          <a href="#contact">Contact</a>
+          <a href="#interaction">Menu &amp; footer</a>
+          <a href="#extremes">Extremes</a>
+          <a href="#motion">Motion</a>
+          <a href="#qa">QA</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section id="fixes">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>What moved.</h2>
+            <p>Five mobile-specific changes, all contained in the new <code>mobile.css</code> plus two small script fixes.</p>
+          </div>
+          <div class="cards">
+            <article class="card">
+              <span class="num">01 / NOTCH</span>
+              <h3>Safe by default</h3>
+              <p><code>viewport-fit=cover</code> plus safe-area padding on the header, menu panel, footer and skip link. Content clears the Dynamic Island and home indicator.</p>
+            </article>
+            <article class="card">
+              <span class="num">02 / THUMBS</span>
+              <h3>44px targets</h3>
+              <p>Menu, footer, form links and secondary actions have a 44px minimum height. Footer rows were opened up; the 320px menu button became a full square.</p>
+            </article>
+            <article class="card">
+              <span class="num">03 / FOCUS</span>
+              <h3>16px controls</h3>
+              <p>Inputs and selects are 16px so iOS does not zoom on focus. The textarea starts at 170px and grows to 288px at 200% text.</p>
+            </article>
+            <article class="card">
+              <span class="num">04 / FLOW</span>
+              <h3>One column</h3>
+              <p>Stage cards stack explicitly below 720px. Headings use <code>clamp()</code>; the chakra stays contained with no horizontal scrollbar.</p>
+            </article>
+            <article class="card">
+              <span class="num">05 / MOTION</span>
+              <h3>Quieter on touch</h3>
+              <p>Coarse pointers keep a static hero; pointer parallax stays fine-pointer only. The custom cursor is suppressed and native touch selection returns.</p>
+            </article>
+          </div>
+          <p class="note">
+            <strong>Also repaired:</strong> the header was not actually sticking while scrolling. The old
+            <code>overflow-x: hidden</code> made the page a scroll container. Switching to <code>overflow-x: clip</code>
+            restores sticky navigation; pinning the header while the menu locks the page also stops the
+            close-menu jump.
+          </p>
+        </div>
+      </section>
+
+      <section id="home">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Home, 430 wide.</h2>
+            <p>Live on the left, local build on the right. The heading steps down through <code>clamp()</code>; buttons and the hero stay above the fold.</p>
+          </div>
+          <div class="figures figures--wide">
+            <figure>
+              <a href="home-iphone-17-proxy-before-after.png"><img src="home-iphone-17-proxy-before-after.png" alt="Before and after home screen at 430 by 932" /></a>
+              <figcaption>iPhone 14/15 Pro Max class · 430 × 932 · before / after</figcaption>
+            </figure>
+          </div>
+          <div class="figures" style="margin-top: 16px">
+            <figure>
+              <a href="home-redmi-18-proxy-before-after.png"><img src="home-redmi-18-proxy-before-after.png" alt="Before and after home screen on a tall Android viewport" loading="lazy" /></a>
+              <figcaption>Tall Android · 412 × 915 · before / after</figcaption>
+            </figure>
+            <figure>
+              <a href="home-iphone-se-before-after.png"><img src="home-iphone-se-before-after.png" alt="Before and after home screen on iPhone SE" loading="lazy" /></a>
+              <figcaption>iPhone SE · 375 × 667 · before / after</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>The Sankalp form.</h2>
+            <p>The form crop is taken without the sticky header so the field rhythm is comparable. Inputs are 16px; cards stack; the textarea breathes.</p>
+          </div>
+          <div class="figures figures--wide">
+            <figure>
+              <a href="form-iphone-17-proxy-before-after.png"><img src="form-iphone-17-proxy-before-after.png" alt="Before and after Sankalp form at 430 by 932" loading="lazy" /></a>
+              <figcaption>iPhone 14/15 Pro Max class · 430 × 932 · form only</figcaption>
+            </figure>
+          </div>
+          <div class="figures" style="margin-top: 16px">
+            <figure>
+              <a href="form-redmi-18-proxy-before-after.png"><img src="form-redmi-18-proxy-before-after.png" alt="Before and after Sankalp form on a tall Android viewport" loading="lazy" /></a>
+              <figcaption>Tall Android · 412 × 915 · form only</figcaption>
+            </figure>
+            <figure>
+              <a href="form-iphone-se-before-after.png"><img src="form-iphone-se-before-after.png" alt="Before and after Sankalp form on iPhone SE" loading="lazy" /></a>
+              <figcaption>iPhone SE · 375 × 667 · form only</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="interaction">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Menu &amp; footer.</h2>
+            <p>The menu keeps its full-height panel but gains safe-area padding, 44px contact rows and a fixed header while the page is locked. Footer links now have room for a thumb.</p>
+          </div>
+          <div class="figures">
+            <figure>
+              <a href="menu-iphone-17-proxy-before-after.png"><img src="menu-iphone-17-proxy-before-after.png" alt="Before and after mobile menu" loading="lazy" /></a>
+              <figcaption>Mobile menu · 430 × 932 · close control and contact rows</figcaption>
+            </figure>
+            <figure>
+              <a href="footer-iphone-before-after.png"><img src="footer-iphone-before-after.png" alt="Before and after mobile footer" loading="lazy" /></a>
+              <figcaption>Footer · 430 × 932 · 24px line boxes become 44px targets</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="extremes">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Extremes.</h2>
+            <p>200% text, 320px width, and simulated notch insets. No horizontal overflow in any frame.</p>
+          </div>
+          <div class="figures">
+            <figure>
+              <a href="text-200-home-before-after.png"><img src="text-200-home-before-after.png" alt="Home at 200 percent text before and after" loading="lazy" /></a>
+              <figcaption>Home at 200% text · 375 × 667 · the old mid-word break is gone</figcaption>
+            </figure>
+            <figure>
+              <a href="text-200-contact-before-after.png"><img src="text-200-contact-before-after.png" alt="Contact at 200 percent text before and after" loading="lazy" /></a>
+              <figcaption>Contact at 200% text · fields 32px, textarea 288px</figcaption>
+            </figure>
+            <figure>
+              <a href="w320-home.png"><img src="w320-home.png" alt="Home at 320 pixels wide" loading="lazy" /></a>
+              <figcaption>320 × 568 narrow guard · menu button 44 × 44</figcaption>
+            </figure>
+            <figure>
+              <a href="w320-contact.png"><img src="w320-contact.png" alt="Contact at 320 pixels wide" loading="lazy" /></a>
+              <figcaption>320 × 568 narrow guard · no overflow, 16px controls</figcaption>
+            </figure>
+            <figure>
+              <a href="insets-notch-portrait-menu.png"><img src="insets-notch-portrait-menu.png" alt="Simulated 59 pixel top inset with the menu open" loading="lazy" /></a>
+              <figcaption>Simulated notch · 59px top inset · header 135px, panel starts below it</figcaption>
+            </figure>
+            <figure>
+              <a href="insets-notch-landscape-top.png"><img src="insets-notch-landscape-top.png" alt="Simulated landscape side insets" loading="lazy" /></a>
+              <figcaption>Simulated landscape · 59px side insets · content stays clear</figcaption>
+            </figure>
+          </div>
+          <p class="note">
+            Chromium reports <code>env(safe-area-inset-*)</code> as <code>0px</code>. These frames override the
+            safe-area variables to exercise the layout maths. A real-device check is still required before release.
+          </p>
+        </div>
+      </section>
+
+      <section id="motion">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Motion, on a phone.</h2>
+            <p>Scroll, open the menu, then focus the first field. The recording also simulates the viewport shrink caused by a soft keyboard.</p>
+          </div>
+          <div class="split">
+            <div class="panel">
+              <h3>Screen recording</h3>
+              <video controls muted loop playsinline poster="after-iphone-17-proxy-home.png" src="mobile-session.webm"></video>
+              <p class="note">WebM, 430 × 932. The keyboard section shrinks the viewport to 430 × 520.</p>
+            </div>
+            <div class="panel">
+              <h3>Scroll / menu / form GIF</h3>
+              <img class="gif" src="mobile-scroll.gif" alt="Animated GIF of scrolling, menu and form focus" loading="lazy" />
+              <p class="note">Short loop for quick review. Headless scroll sample: 56–59 fps, no long tasks.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="qa">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>The receipts.</h2>
+            <p>Local production build, Chromium 430/412/375/320 and 200% root text.</p>
+          </div>
+          <table>
+            <thead>
+              <tr><th>Check</th><th>Result</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Horizontal overflow, all pages</td><td><span class="ok">0px</span> at 430, 412, 375, 320 and 200%</td></tr>
+              <tr><td>Page-level tap targets</td><td><span class="ok">44px min</span> controls and footer links on Home, Contact, Services, Studio</td></tr>
+              <tr><td>Form controls</td><td><strong>16px</strong> text, <strong>46px</strong> high; <strong>32px</strong> at 200%</td></tr>
+              <tr><td>Textarea</td><td><strong>170px</strong> phone / <strong>288px</strong> at 200% text</td></tr>
+              <tr><td>Stage cards</td><td><strong>1 column</strong> below 720px; 56px minimum</td></tr>
+              <tr><td>Axe mobile Home / Contact</td><td><span class="ok">0 violations</span></td></tr>
+              <tr><td>No-JS menu</td><td><span class="ok">works</span> native details/summary opens and links are visible</td></tr>
+              <tr><td>Reduced motion</td><td><span class="ok">static</span> no hero animation or custom cursor</td></tr>
+              <tr><td>Scroll sample</td><td>56–59 fps, 0 long tasks; indicative headless result</td></tr>
+            </tbody>
+          </table>
+          <p class="note">
+            Inline prose links, such as the EmailJS policy links on the Privacy page, remain in the text
+            flow under the WCAG 2.5.8 inline exception. They are not presented as buttons.
+          </p>
+        </div>
+      </section>
+
+      <section id="limits">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Still to verify on hardware.</h2>
+            <p>What the headless run cannot prove.</p>
+          </div>
+          <div class="split">
+            <div class="panel">
+              <h3>Notch &amp; home indicator</h3>
+              <ul class="checks">
+                <li>Chromium resolves safe-area env values to zero; the notch frames are simulated CSS variables.</li>
+                <li>Check the real iPhone for status-bar contrast and home-indicator clearance at the footer.</li>
+                <li>Landscape side insets are exercised but need a real rotation test.</li>
+              </ul>
+            </div>
+            <div class="panel">
+              <h3>Keyboard &amp; text size</h3>
+              <ul class="checks">
+                <li>The soft keyboard is simulated by a 430 × 520 viewport; iOS may pan differently.</li>
+                <li>Focus the first field on a real iPhone and confirm it stays below the sticky header.</li>
+                <li>200% text uses root font scaling; confirm the iOS Larger Text setting once.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="review-footer">
+      <div class="wrap">
+        <p><strong>Status:</strong> local changes only. Production remains on the live “before” build until this review is approved.</p>
+        <p>Raw frames, capture scripts and the full change list live beside this page. <a href="README.md">Read the audit notes</a>.</p>
+      </div>
+    </footer>
+  </body>
+</html>

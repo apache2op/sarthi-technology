@@ -4,6 +4,7 @@ export function initMotion() {
   const hero = document.querySelector<HTMLElement>("[data-hero]");
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
   const finePointer = window.matchMedia("(pointer: fine)");
+  const coarsePointer = window.matchMedia("(pointer: coarse)");
 
   // Wave dividers draw once when they enter the viewport. Static without JS.
   const waves = Array.from(document.querySelectorAll<HTMLElement>("[data-wave]"));
@@ -86,6 +87,10 @@ export function initMotion() {
 
   const updateScroll = () => {
     scrollFrame = 0;
+    if (coarsePointer.matches) {
+      hero.style.setProperty("--hero-fade", "1");
+      return;
+    }
     const progress = Math.min(1, Math.max(0, window.scrollY / 600));
     hero.style.setProperty("--hero-fade", (1 - progress).toFixed(3));
   };

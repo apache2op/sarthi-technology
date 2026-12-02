@@ -51,14 +51,14 @@ export function initUI() {
       lastFocused = document.activeElement instanceof HTMLElement ? document.activeElement : summary;
       lockPage();
       window.requestAnimationFrame(() => {
-        menu.querySelector<HTMLElement>(".menu__link")?.focus();
+        menu.querySelector<HTMLElement>(".menu__link")?.focus({ preventScroll: true });
       });
     } else {
       unlockPage();
       if (lastFocused && document.contains(lastFocused)) {
-        lastFocused.focus();
+        lastFocused.focus({ preventScroll: true });
       } else {
-        summary?.focus();
+        summary?.focus({ preventScroll: true });
       }
     }
   });
@@ -67,7 +67,7 @@ export function initUI() {
     if (event.key === "Escape" && menu.open) {
       event.preventDefault();
       menu.open = false;
-      summary?.focus();
+      summary?.focus({ preventScroll: true });
     }
   });
 

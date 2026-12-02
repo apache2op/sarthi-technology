@@ -3,6 +3,7 @@ import "../styles/global.css";
 import "../styles/vedic.css";
 import "../styles/motion.css";
 import "../styles/scroll-rail.css";
+import "../styles/mobile.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import ScrollRail from "../components/ScrollRail.astro";
@@ -63,7 +64,7 @@ const schema = {
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <script is:inline>document.documentElement.classList.add("js");</script>
     <title>{title}</title>
     <meta name="description" content={description} />
