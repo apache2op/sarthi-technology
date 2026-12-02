@@ -124,14 +124,15 @@ import { withBase } from "../lib/urls";
     <section class="form-section">
       <div class="form-section__head">
         <h2>03 / The intention</h2>
-        <span class="mono">Nothing sends automatically</span>
+        <span class="mono">EmailJS delivery</span>
       </div>
       <p class="small">
-        This form prepares a sankalp in your browser. You choose whether to send it by email or WhatsApp.
+        This form sends your sankalp through EmailJS. You receive an automatic receipt, and the studio receives a
+        notification. If the email service is unavailable, direct email and WhatsApp options appear.
       </p>
       <div class="form-actions">
         <button class="btn btn--solid" type="submit">
-          Prepare sankalp <span class="arrow" aria-hidden="true">→</span>
+          Send sankalp <span class="arrow" aria-hidden="true">→</span>
         </button>
         <p class="form-consent">
           We use these details only to reply. No newsletter, no tracking. <a href={withBase("/privacy")}>Privacy</a>.
@@ -192,7 +193,8 @@ import { withBase } from "../lib/urls";
     </dl>
 
     <p class="work-order__note">
-      Nothing is sent until you choose. This sankalp stays in your browser until you send it or close the page.
+      EmailJS delivers the sankalp when you press Send. Your details are used to reply and are not stored on this
+      site.
     </p>
 
     <div class="work-order__actions" data-brief-actions>

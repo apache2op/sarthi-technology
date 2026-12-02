@@ -31,6 +31,11 @@ jobs:
         run: npm ci
 
       - name: Build
+        env:
+          PUBLIC_EMAILJS_PUBLIC_KEY: ${{ secrets.PUBLIC_EMAILJS_PUBLIC_KEY }}
+          PUBLIC_EMAILJS_SERVICE_ID: ${{ secrets.PUBLIC_EMAILJS_SERVICE_ID }}
+          PUBLIC_EMAILJS_USER_TEMPLATE_ID: ${{ secrets.PUBLIC_EMAILJS_USER_TEMPLATE_ID }}
+          PUBLIC_EMAILJS_ADMIN_TEMPLATE_ID: ${{ secrets.PUBLIC_EMAILJS_ADMIN_TEMPLATE_ID }}
         run: npm run build
 
       - name: Configure Pages

@@ -67,7 +67,7 @@ Then I tested the production build like a visitor and fixed what broke:
 - axe: **0 violations** on home, services, studio, contact, privacy, 404 and `/design-system`.
 - Local: LCP **~230ms**, CLS **<0.01**, interaction-to-paint **under 150ms**.
 - Fast 3G + 4× CPU: LCP **~2.2s mobile / ~2.3s desktop**; CLS **<0.01**.
-- Initial transfer **148KB**; 0 cookies, 0 third-party requests.
+- Initial transfer **148KB**; 0 cookies, no third-party requests before the Sankalp form is submitted.
 - External links tested: YouTube, Google Play and WhatsApp all returned 200 at build time.
 
 ## Facts and limits
@@ -76,8 +76,8 @@ Then I tested the production build like a visitor and fixed what broke:
 - Public artifacts: the [@SarthiTechnology](https://www.youtube.com/@SarthiTechnology) teaching archive (362 lessons, 10.5K subscribers, 2.7M views, checked December 2026) and Pro Compass on Google Play (100+ downloads). If those are not the same Sarthi Technology entity, remove those two rows; the rest of the site stands on its own.
 - The current site’s About page contained copy for “Grafixwale Arts” and several typos. That copy was not carried over.
 - A native `.fig` cannot be exported from this local environment. The coded site is the high-fidelity prototype. `/design-system` is the component/type/motion/cursor manual; `/design-tokens.json` is the readable token set; `/design-tokens.figma.json` is a Tokens Studio import; `design-handoff/` contains the hero, footer, content and cursor frames. The hero SVG is `public/brand/ratha-chakra.svg`.
-- The inquiry flow is intentionally client-side (`mailto:` / `wa.me`), so it works on static hosting without a backend. Nothing is sent automatically.
-- Not deployed. No real inquiries were sent.
+- The Sankalp form now posts through EmailJS (`service_jxv3a1a`) to two templates: an auto-reply to the visitor and a studio notification. The EmailJS SDK is loaded only when the form is submitted; direct `mailto:` / `wa.me` links remain as a fallback on failure. No credentials are committed; local values live in `.env`, and CI reads them from GitHub Actions secrets.
+- Live preview: `https://apache2op.github.io/sarthi-technology/`. No real inquiries were sent during testing; EmailJS success and failure paths were exercised with mocked network responses.
 
 ## Run
 

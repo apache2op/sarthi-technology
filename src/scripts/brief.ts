@@ -14,6 +14,20 @@ const stageLabels: Record<string, string> = {
   rescue: "Need a rescue",
 };
 
+const emailjsConfig = {
+  publicKey: import.meta.env.PUBLIC_EMAILJS_PUBLIC_KEY,
+  serviceId: import.meta.env.PUBLIC_EMAILJS_SERVICE_ID,
+  userTemplateId: import.meta.env.PUBLIC_EMAILJS_USER_TEMPLATE_ID,
+  adminTemplateId: import.meta.env.PUBLIC_EMAILJS_ADMIN_TEMPLATE_ID,
+};
+
+const emailjsConfigured = Boolean(
+  emailjsConfig.publicKey &&
+    emailjsConfig.serviceId &&
+    emailjsConfig.userTemplateId &&
+    emailjsConfig.adminTemplateId,
+);
+
 function makeReference() {
   const year = String(new Date().getFullYear()).slice(-2);
   const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -49,6 +63,7 @@ export function initBrief() {
   const copyButton = document.querySelector<HTMLButtonElement>("[data-brief-copy]");
   const downloadButton = document.querySelector<HTMLButtonElement>("[data-brief-download]");
   const resetButton = document.querySelector<HTMLButtonElement>("[data-brief-reset]");
+  const submitButton = form.querySelector<HTMLButtonElement>('button[type="submit"]');
   const feedback = document.querySelector<HTMLElement>("[data-brief-feedback]");
   const status = document.querySelector<HTMLElement>("[data-brief-status]");
   const refEl = document.querySelector<HTMLElement>("[data-brief-ref]");
@@ -58,6 +73,8 @@ export function initBrief() {
 
   let reference = makeReference();
   let prepared = false;
+  let sending = false;
+  let emailjsModule: Promise<typeof import("@emailjs/browser")> | null = null;
 
   const formattedDate = new Intl.DateTimeFormat("en-GB", {
     day: "2-digit",
@@ -216,8 +233,7 @@ export function initBrief() {
       `Stage: ${stage}`,
       timeline ? `Timeline: ${timeline}` : null,
       "",
-      `Sent from ${window.location.origin}${import.meta.env.BASE_URL}contact`,
-      "Nothing is sent automatically. This sankalp is sent by you.",
+      `Prepared from ${window.location.origin}${import.meta.env.BASE_URL}contact`,
     ].filter((line): line is string => line !== null);
 
     return lines.join("\n");
@@ -234,36 +250,106 @@ export function initBrief() {
     }
   };
 
-  const prepare = () => {
+  const buildPayload = () => ({
+    name: nameInput.value.trim(),
+    email: emailInput.value.trim(),
+    phone: phoneInput.value.trim(),
+    timeline: getTimeline(),
+    stage: getStageLabel(),
+    project: projectInput.value.trim(),
+  });
+
+  const setBusy = (busy: boolean) => {
+    if (submitButton) {
+      submitButton.disabled = busy;
+      submitButton.setAttribute("aria-busy", String(busy));
+    }
+    form.setAttribute("aria-busy", String(busy));
+  };
+
+  const showFallback = (message: string) => {
     prepared = true;
     updateActionLinks();
     actions?.classList.add("is-visible");
+    actions?.classList.remove("is-sent");
     stamp?.classList.add("is-ready");
     if (stamp) stamp.textContent = "Ready";
-    if (status) status.textContent = "Your sankalp is ready. Nothing has been sent yet.";
-    if (feedback) feedback.textContent = "Choose how to send it below.";
+    if (status) status.textContent = message;
+    if (feedback) feedback.textContent = "Your sankalp is still here. Choose email or WhatsApp below.";
     renderPreview();
-    actions?.querySelector<HTMLAnchorElement>("a")?.focus();
+    emailAction?.focus();
+  };
+
+  const showSent = () => {
+    prepared = false;
+    actions?.classList.add("is-visible", "is-sent");
+    stamp?.classList.add("is-ready");
+    if (stamp) stamp.textContent = "Sent";
+    if (status) status.textContent = "Sankalp sent. A copy is on its way to your inbox.";
+    if (feedback) feedback.textContent = `Reference ${reference}. The studio has been notified.`;
+    renderPreview();
+  };
+
+  const sendSankalp = async () => {
+    const { publicKey, serviceId, userTemplateId, adminTemplateId } = emailjsConfig;
+    if (!publicKey || !serviceId || !userTemplateId || !adminTemplateId) {
+      throw new Error("EmailJS is not configured");
+    }
+
+    emailjsModule ??= import("@emailjs/browser");
+    const { default: emailjs } = await emailjsModule;
+    const payload = buildPayload();
+    const options = { publicKey };
+
+    await emailjs.send(serviceId, userTemplateId, payload, options);
+    await emailjs.send(serviceId, adminTemplateId, payload, options);
   };
 
   const resetReady = () => {
     prepared = false;
-    actions?.classList.remove("is-visible");
+    actions?.classList.remove("is-visible", "is-sent");
     stamp?.classList.remove("is-ready");
     if (stamp) stamp.textContent = "Draft";
     if (status) status.textContent = "";
     if (feedback) feedback.textContent = "";
   };
 
-  form.addEventListener("submit", (event) => {
+  form.addEventListener("submit", async (event) => {
     event.preventDefault();
+    if (sending) return;
+
     const { errors, valid } = validate();
     if (!valid) {
       showErrors(errors);
       return;
     }
+
     clearErrors();
-    prepare();
+    resetReady();
+
+    if (!emailjsConfigured) {
+      showFallback("Email delivery is not configured in this build. Use email or WhatsApp below.");
+      return;
+    }
+
+    sending = true;
+    setBusy(true);
+    stamp?.classList.add("is-ready");
+    if (stamp) stamp.textContent = "Sending";
+    if (status) status.textContent = "Sending your sankalp…";
+    renderPreview();
+
+    try {
+      await sendSankalp();
+      showSent();
+    } catch {
+      showFallback(
+        "The email service could not confirm delivery. Use email or WhatsApp below — your sankalp is still here.",
+      );
+    } finally {
+      sending = false;
+      setBusy(false);
+    }
   });
 
   const onInput = (event: Event) => {

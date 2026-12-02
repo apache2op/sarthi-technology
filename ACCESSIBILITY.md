@@ -13,7 +13,7 @@ Target: **WCAG 2.2 AA**, with the extra requirements in the extended brief.
 - [x] Skip link to `#main`; visible focus rings on all interactive elements.
 - [x] Mobile menu is a native `<details>`; Escape closes it, focus returns to the summary, main/footer are inert while open.
 - [x] Service-record tabs support ArrowLeft/ArrowRight/Home/End; selected state is exposed with `aria-selected`.
-- [x] Form: real labels, required/optional states, inline errors, error summary with focus, `aria-invalid`, and live status.
+- [x] Form: real labels, required/optional states, inline errors, error summary with focus, `aria-invalid`, live sending/sent status, and a keyboard-reachable direct-email/WhatsApp fallback if EmailJS fails.
 - [x] No-JS: hero, navigation via details, all five service-record entries and direct email/phone fallback remain usable.
 - [x] 320px, 390px and 1440px layouts; 200% text size produces no horizontal page scroll.
 - [x] Reduced motion: hero entrance, mandala rotation, motes, parallax, scroll fade, wave draw, cursor follower and service-record playback are disabled or static; the design remains complete.
@@ -61,12 +61,12 @@ Target: **WCAG 2.2 AA**, with the extra requirements in the extended brief.
 - axe: **0 violations** across all public pages and `/design-system`.
 - Local: LCP **~230ms**, CLS **<0.01**, interaction-to-paint **under 150ms**.
 - Fast 3G + 4× CPU: LCP **~2.2s mobile / ~2.3s desktop**; CLS **<0.01**.
-- Initial transfer: **148KB**; 0 cookies; 0 third-party requests.
+- Initial transfer: **148KB**; 0 cookies; no third-party requests before the Sankalp form is submitted.
 - Text zoom: 200% at 320px produces no horizontal page scroll.
 
 ## Known limitations
 
-- The site uses `mailto:` / `wa.me` because it is intentionally static. There is no server-side inquiry store yet.
+- The Sankalp form uses EmailJS to deliver the visitor auto-reply and studio notification. It has no server-side inquiry store; direct `mailto:` / `wa.me` actions remain as the failure fallback.
 - External YouTube, Google Play and WhatsApp destinations have their own accessibility and privacy policies.
 - A native `.fig` file cannot be produced here; the design system and tokens are the design handoff.
 - The custom scroll rail is an indicator, not a draggable scrollbar. Hiding the native scrollbar is a deliberate visual choice; wheel, trackpad, touch and keyboard scrolling remain available.

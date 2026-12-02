@@ -3526,6 +3526,16 @@ html:not(.js) .receipt__static {
   min-height: 42px;
 }
 
+.work-order__actions.is-sent .btn[data-brief-email],
+.work-order__actions.is-sent .btn[data-brief-whatsapp] {
+  display: none;
+}
+
+button[type="submit"][aria-busy="true"] {
+  cursor: wait;
+  opacity: 0.65;
+}
+
 .work-order__secondary {
   display: flex;
   flex-wrap: wrap;
